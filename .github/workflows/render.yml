@@ -101,6 +101,19 @@ jobs:
           git add state.json scripts || true
           git diff --cached --quiet || (git commit -m "Update video status [skip ci]" && git pull --rebase -q origin main && git push)
 
+      - name: Keep the videos for 7 days
+        if: always() && steps.todo.outputs.go == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: |
+            out/*/*.mp4
+            out/*/thumb.png
+            out/*/description.txt
+            !out/*/*_video.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Save small copies to preview/latest
         if: always() && steps.todo.outputs.go == '1' && inputs.dry_run && inputs.preview
         run: |
@@ -118,16 +131,3 @@ jobs:
           git rm -rqf . && git clean -fdxq
           cp /tmp/pv/* .
           git add -A . && git commit -qm "Preview ${{ github.run_id }}" && git push -f origin preview/latest
-
-      - name: Keep the videos for 7 days
-        if: always() && steps.todo.outputs.go == '1'
-        uses: actions/upload-artifact@v4
-        with:
-          name: videos
-          path: |
-            out/*/*.mp4
-            out/*/thumb.png
-            out/*/description.txt
-            !out/*/*_video.mp4
-          retention-days: 7
-          if-no-files-found: ignore
