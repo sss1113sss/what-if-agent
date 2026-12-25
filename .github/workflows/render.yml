@@ -20,6 +20,10 @@ on:
         description: "Test: skip [YOUR TAKE] blocks"
         type: boolean
         default: false
+      preview:
+        description: "With dry_run: also save small 720p copies to the branch preview/latest"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -96,6 +100,24 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add state.json scripts || true
           git diff --cached --quiet || (git commit -m "Update video status [skip ci]" && git pull --rebase -q origin main && git push)
+
+      - name: Save small copies to preview/latest
+        if: always() && steps.todo.outputs.go == '1' && inputs.dry_run && inputs.preview
+        run: |
+          mkdir -p /tmp/pv
+          for f in out/*/long.mp4 out/*/short*.mp4; do
+            [ -f "$f" ] || continue
+            case "$f" in *_video.mp4) continue;; esac
+            ffmpeg -loglevel error -y -i "$f" -vf "scale='if(gt(iw,ih),1280,720)':-2" -c:v libx264 -crf 27 \
+              -preset veryfast -c:a aac -b:a 128k "/tmp/pv/$(basename "$f")"
+          done
+          cp out/*/thumb.png out/*/description.txt /tmp/pv/ 2>/dev/null || true
+          git config user.name "what-if-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -q --orphan preview/latest
+          git rm -rqf . && git clean -fdxq
+          cp /tmp/pv/* .
+          git add -A . && git commit -qm "Preview ${{ github.run_id }}" && git push -f origin preview/latest
 
       - name: Keep the videos for 7 days
         if: always() && steps.todo.outputs.go == '1'
