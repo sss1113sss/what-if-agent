@@ -43,6 +43,7 @@ FORMAT (follow exactly, this is parsed by a program)
 title: What If ...?
 status: draft
 thumb_text: (at most 5 words)
+thumb_map: (route for the thumbnail map, e.g. Samarkand > Otrar > Beijing)
 description: |
   (2 lines for YouTube)
 tags: (8 to 12, comma separated)

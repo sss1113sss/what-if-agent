@@ -2,6 +2,7 @@
 title: What If Timur Had Reached China?
 status: draft
 thumb_text: What if Timur reached China?
+thumb_map: Samarkand > Otrar > Beijing
 description: |
   In the winter of 1405 Timur, the conqueror the West called Tamerlane, marched on Ming China with around 200,000 soldiers. He died on the way, at Otrar. What if he had lived?
   Real history first, then three careful scenarios. Tell us your version in the comments.

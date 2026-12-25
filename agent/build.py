@@ -212,7 +212,10 @@ def final(video, audio, ass, out, burn=True):
 # ------------------------------------------------------------------ thumbnail
 def thumbnail(doc, path):
     w, h = 1280, 720
-    first_map = next((s["visual"] for c in doc["video"] for s in c["scenes"] if s["visual"]["kind"] == "map"), None)
+    maps = [s["visual"] for c in doc["video"] for s in c["scenes"] if s["visual"]["kind"] == "map"]
+    first_map = maps[0] if maps else None
+    if doc["meta"].get("thumb_map"):                       # e.g. thumb_map: Samarkand > Otrar > Beijing
+        first_map = {"kind": "map", "main": str(doc["meta"]["thumb_map"])}
     if first_map:
         img = V.build(dict(first_map, title=""), w, h, 6.0, seed=3)(5.9)
     else:
@@ -220,9 +223,8 @@ def thumbnail(doc, path):
     img = Image.blend(img, Image.new("RGB", (w, h), V.PAPER), 0.25)
     d = ImageDraw.Draw(img)
     text = (doc["meta"].get("thumb_text") or doc["meta"]["title"]).upper()
-    f, lines, size = V.fit_text(d, text, "title", w * 0.86, h * 0.6, 110, weight=900)
-    total = len(lines) * size * 1.12
-    y = h / 2 - total / 2 + size * 0.56
+    f, lines, size = V.fit_text(d, text, "title", w * 0.86, h * 0.36, 100, weight=900)
+    y = h * 0.09 + size * 0.56                         # text on top, the route stays visible below
     for ln in lines:
         d.text((w / 2, y), ln, font=f, fill=V.RED, anchor="mm", stroke_width=8, stroke_fill=V.PAPER)
         y += size * 1.12
