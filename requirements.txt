@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+pyyaml>=6.0
+numpy>=1.26
+pillow>=10.0
+google-genai>=1.20
+google-api-python-client>=2.100
+google-auth>=2.20
+google-auth-oauthlib>=1.0
+edge-tts>=7.0
+# Voice: pinned like in the other agents. torch 2.16 broke Kokoro, 2.15 works.
+kokoro==0.9.4
+misaki==0.9.4
+soundfile>=0.12
+torch==2.15.0

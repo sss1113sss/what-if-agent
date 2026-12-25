@@ -1,0 +1,4 @@
+out/
+__pycache__/
+.draft_path
+client_secret.json

@@ -1,0 +1,9 @@
+# Темы по очереди. Агент берёт первую, по которой ещё нет сценария. Строки с # пропускаются.
+What If Timur Had Reached China?
+What If Ulugh Beg Had Not Been Murdered in 1449?
+What If Babur Had Kept Samarkand?
+What If the Mongols Hadn't Turned Back From Europe in 1242?
+What If Napoleon Had Won at Waterloo?
+What If the Khwarazmian Shah Had Not Killed Genghis Khan's Envoys?
+What If Amir Timur Had Lost at Ankara in 1402?
+What If the Silk Road Had Never Lost Its Trade to the Sea Routes?

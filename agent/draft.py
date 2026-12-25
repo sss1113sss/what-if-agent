@@ -1,0 +1,213 @@
+"""Gemini writes the next script DRAFT. The owner edits it and approves it; nothing is published from a draft.
+
+Uses Google Search grounding for facts, then a second pass that checks every claim and leaves
+notes for the owner (lines starting with "> CHECK:") where a fact is uncertain.
+"""
+import datetime
+import json
+import glob
+import os
+import re
+
+import script_format as SF
+from places import lookup
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+WORDS = int(os.environ.get("SCRIPT_WORDS", "1500"))
+MAX_DRAFTS = int(os.environ.get("MAX_OPEN_DRAFTS", "2"))
+
+RULES = f"""
+You write scripts for an English YouTube channel of animated "what if" history videos.
+The channel's host is a history and philosophy lecturer from Samarkand, Uzbekistan. The channel's edge is
+Central Asia and its neighbours, told by someone who lives there.
+
+HARD RULES
+- Real history first, clearly separated from speculation. Say "we're guessing" when the speculation starts.
+- Every fact must be true and checkable. Prefer named historians, primary sources and exact dates.
+  If you are not sure of a fact, leave it out. Never invent quotes, numbers or sources.
+- Quotes in [quote: ...] must be word for word from a real source you can name.
+- Plain spoken English, short sentences, no clichés ("delve", "tapestry", "it's not X, it's Y",
+  "buckle up", "in the annals"). No rhetorical triads everywhere. No moralising.
+- Length of the VIDEO narration: about {WORDS} words (10 to 12 minutes).
+- Hook in the first 3 sentences. A turn or a surprise every 40 to 60 seconds.
+- Put exactly 4 [YOUR TAKE] blocks where the host's own view matters most. Under each one, one line
+  starting with "> " in RUSSIAN telling the host what to write there.
+- 3 Shorts: a trailer of the whole story and 2 self-contained moments. Each Short 80 to 120 words,
+  ending with "The full story is on the channel."
+- SOURCES: 5 to 8 real, reputable pages with full URLs (Britannica, university pages, journals,
+  museum pages, Wikipedia only as a last resort). Only URLs you actually found.
+
+FORMAT (follow exactly, this is parsed by a program)
+---
+title: What If ...?
+status: draft
+thumb_text: (at most 5 words)
+description: |
+  (2 lines for YouTube)
+tags: (8 to 12, comma separated)
+---
+
+# VIDEO
+
+## (Chapter title, 4 to 8 chapters)
+[visual line]
+Narration for this visual, 1 to 3 sentences.
+
+[visual line]
+Narration...
+
+# SHORTS
+
+## Short: (title, a curiosity hook under 70 characters)
+[visual line]
+Narration...
+
+# SOURCES
+- Name: https://...
+
+VISUAL LINES (one before every 1 to 3 sentences; vary them, never the same kind twice in a row)
+[map: PlaceA > PlaceB > PlaceC | title: short label | mark: PlaceD, PlaceE]   route drawn in red; mark = gold dots
+[number: 200,000 | label: what the number is]
+[date: 18 February 1405 | place: where]
+[quote: exact words | who: who said it, where]
+[person: Name | role: short description]
+[compare: Side A: short | vs: Side B: short]
+[text: a short line on screen | sub: optional second line]
+[title: a big line]
+Places for maps: use well-known cities. For any place that is not a big city, write Name@lat,lon
+(for example Otrar@42.852,68.303).
+"""
+
+
+def client():
+    from google import genai
+    return genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+
+def ask(prompt, search=True):
+    from google.genai import types
+    cfg = types.GenerateContentConfig(temperature=0.6,
+                                      tools=[types.Tool(google_search=types.GoogleSearch())] if search else None)
+    last = None
+    for _ in range(3):
+        try:
+            r = client().models.generate_content(model=MODEL, contents=prompt, config=cfg)
+            if r.text:
+                return r.text
+        except Exception as e:
+            last = e
+            print("Gemini повтор:", repr(e)[:200])
+    raise RuntimeError(f"Gemini не ответил: {last!r}")
+
+
+def strip_fences(text):
+    text = text.strip()
+    text = re.sub(r"^```[a-z]*\n", "", text)
+    text = re.sub(r"\n```$", "", text)
+    i = text.find("---")
+    return text[i:] if i > 0 else text
+
+
+def problems(path):
+    out = []
+    try:
+        doc = SF.load(path, allow_placeholders=True)
+    except SF.ScriptError as e:
+        return [str(e)]
+    n = SF.word_count(doc)
+    if n < WORDS * 0.7:
+        out.append(f"VIDEO narration is only {n} words, write about {WORDS}")
+    takes = open(path, encoding="utf-8").read().count(SF.TAKE)
+    if takes < 3:
+        out.append("put 4 [YOUR TAKE] blocks")
+    if len(doc["shorts"]) < 2:
+        out.append("write 3 Shorts")
+    for part in (doc["video"], doc["shorts"]):
+        for ch in part:
+            for sc in ch["scenes"]:
+                v = sc["visual"]
+                if v["kind"] == "map":
+                    for p in re.split(r"[>,]", v["main"] + "," + v.get("mark", "")):
+                        if p.strip():
+                            try:
+                                lookup(p)
+                            except (KeyError, ValueError) as e:
+                                out.append(str(e).replace("Нет координат для", "No coordinates for")
+                                           .replace("Напишите так", "Write it as"))
+    return out
+
+
+def next_topic():
+    used = set()
+    for p in glob.glob(os.path.join(ROOT, "scripts", "*.md")):
+        try:
+            meta, _ = SF.split_front(open(p, encoding="utf-8").read())
+            used.add(str(meta.get("topic", meta.get("title", ""))).strip().lower())
+        except SF.ScriptError:
+            pass
+    for line in open(os.path.join(ROOT, "topics.txt"), encoding="utf-8"):
+        t = line.split("#")[0].strip()
+        if t and t.lower() not in used:
+            return t
+    return None
+
+
+def open_drafts():
+    n = 0
+    for p in glob.glob(os.path.join(ROOT, "scripts", "*.md")):
+        try:
+            meta, _ = SF.split_front(open(p, encoding="utf-8").read())
+        except SF.ScriptError:
+            continue
+        if str(meta.get("status")) in ("draft", "needs_fix"):
+            n += 1
+    return n
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
+
+
+def run(topic=None):
+    if not topic and open_drafts() >= MAX_DRAFTS:
+        print(f"Уже есть {MAX_DRAFTS} неодобренных черновика. Новый не пишу, пока вы их не проверите.")
+        return 0
+    topic = topic or next_topic()
+    if not topic:
+        print("Темы в topics.txt закончились. Добавьте новые строки.")
+        return 0
+    print("Тема:", topic)
+    example = open(os.path.join(ROOT, "scripts", "001-what-if-timur-reached-china.md"), encoding="utf-8").read()
+    text = strip_fences(ask(f"{RULES}\n\nHere is an approved script in the right format and tone:\n\n{example}\n\n"
+                            f"Now write a NEW script on this topic: {topic}\nReturn only the file."))
+    nums = sorted(glob.glob(os.path.join(ROOT, "scripts", "[0-9][0-9][0-9]-*.md")))
+    num = int(os.path.basename(nums[-1])[:3]) + 1 if nums else 1
+    path = os.path.join(ROOT, "scripts", f"{num:03d}-{slug(topic)}.md")
+    open(path, "w", encoding="utf-8").write(text)
+    for attempt in range(2):
+        issues = problems(path)
+        if not issues:
+            break
+        print("Исправляю:", issues)
+        text = strip_fences(ask(f"{RULES}\n\nFix these problems in the script below and return the whole file:\n- "
+                                + "\n- ".join(issues) + f"\n\n{text}"))
+        open(path, "w", encoding="utf-8").write(text)
+    # fact check: notes for the owner, nothing is removed silently
+    check = ask("You are a strict fact-checker of a history script. Search the web. For every factual claim "
+                "(dates, numbers, names, quotes) decide if reputable sources confirm it. Return ONLY lines of this form, "
+                "one per doubtful claim, nothing for confirmed claims:\n"
+                "CHECK: <claim, max 15 words> | <what sources say, in Russian> | <url>\n"
+                "If everything is confirmed, return the single word OK.\n\n" + text)
+    notes = [l.strip() for l in check.splitlines() if l.strip().startswith("CHECK:")]
+    SF.set_status(path, "draft", {"topic": json.dumps(topic), "drafted": datetime.date.today().isoformat()})
+    if notes:
+        body = open(path, encoding="utf-8").read()
+        block = ("\n> ПРОВЕРКА ФАКТОВ: Gemini не уверен в этих местах. Проверьте и исправьте текст:\n"
+                 + "\n".join("> " + n for n in notes) + "\n")
+        body = body.replace("\n# VIDEO", block + "\n# VIDEO", 1)
+        open(path, "w", encoding="utf-8").write(body)
+    print("Черновик готов:", os.path.relpath(path, ROOT), f"(сомнительных мест: {len(notes)})")
+    with open(os.path.join(ROOT, ".draft_path"), "w") as f:
+        f.write(os.path.relpath(path, ROOT))
+    return 0

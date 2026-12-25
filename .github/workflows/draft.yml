@@ -1,0 +1,50 @@
+name: Write a draft
+
+# Twice a week Gemini writes the next script draft. Nothing is published from a draft:
+# the owner edits it and changes "status: draft" to "status: approved".
+on:
+  schedule:
+    - cron: "0 4 * * 1,4"      # Monday and Thursday, 9:00 in Samarkand
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional: write about this topic instead of the next one in topics.txt"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "google-genai>=1.20" pyyaml
+      - name: Write the draft
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          PYTHONUNBUFFERED: "1"
+        run: python agent/main.py draft ${{ inputs.topic && format('--topic "{0}"', inputs.topic) || '' }}
+      - name: Save the draft and tell the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f .draft_path ] || exit 0
+          P=$(cat .draft_path); rm .draft_path
+          git config user.name "what-if-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add scripts && git commit -m "New draft: $P" && git push
+          gh issue create --title "Новый сценарий: $P" --body "Черновик готов: https://github.com/${{ github.repository }}/blob/main/$P
+          
+          1. Откройте файл, нажмите карандаш (Edit).
+          2. Поправьте текст и напишите свои абзацы вместо [YOUR TAKE].
+          3. Проверьте места из блока «ПРОВЕРКА ФАКТОВ», если он есть.
+          4. Поменяйте status: draft на status: approved и нажмите Commit changes.
+          Агент соберёт видео и 3 Shorts и загрузит их на канал ПРИВАТНЫМИ."
