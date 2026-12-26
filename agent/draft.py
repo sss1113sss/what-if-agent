@@ -13,7 +13,7 @@ import script_format as SF
 from places import lookup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 WORDS = int(os.environ.get("SCRIPT_WORDS", "1500"))
 MAX_DRAFTS = int(os.environ.get("MAX_OPEN_DRAFTS", "2"))
 

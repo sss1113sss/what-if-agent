@@ -29,7 +29,7 @@ jobs:
       - name: Write the draft
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
           PYTHONUNBUFFERED: "1"
         run: python agent/main.py draft ${{ inputs.topic && format('--topic "{0}"', inputs.topic) || '' }}
       - name: Save the draft and tell the owner

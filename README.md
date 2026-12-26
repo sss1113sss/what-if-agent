@@ -70,5 +70,5 @@
 | `TTS_VOICE` | en-US-BrianMultilingualNeural | голос; пробы других голосов: Actions → Voice samples |
 | `EDGE_RATE` | +0% | скорость речи, например -5% или +5% |
 | `MUSIC_VOLUME` | 0.10 | громкость музыки; своя музыка: положите mp3 из Фонотеки YouTube в `assets/music/` |
-| `GEMINI_MODEL` | gemini-flash-latest | модель для черновиков |
+| `GEMINI_MODEL` | gemini-2.5-flash | модель для черновиков |
 | `CHANNEL_ABOUT` | пусто | строка в конце описания каждого ролика |

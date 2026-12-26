@@ -60,7 +60,7 @@ else:
         client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
         print("     flash models:", ", ".join(flash_models(client))[:600])
         r = client.models.generate_content(
-            model=os.environ.get("GEMINI_MODEL") or "gemini-flash-latest",
+            model=os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash",
             contents="Reply with the single word OK.")
         say("Gemini", bool((r.text or "").strip()), "(model answered)")
     except Exception as e:
