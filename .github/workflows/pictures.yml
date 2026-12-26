@@ -1,0 +1,28 @@
+name: Picture survey
+
+# Helper: contact sheets of Wikimedia Commons pictures for the queries in queries.txt (branch pics/latest).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python agent/pic_survey.py queries.txt /tmp/pics
+      - name: Save to branch pics/latest
+        run: |
+          git config user.name "what-if-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -q --orphan pics/latest
+          git rm -rqf . && git clean -fdxq
+          cp /tmp/pics/* .
+          git add -A . && git commit -qm "Pictures ${{ github.run_id }}" && git push -f origin pics/latest
