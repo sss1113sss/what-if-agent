@@ -1,0 +1,27 @@
+name: Voice samples
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "edge-tts>=7.0"
+      - run: python agent/voice_samples.py /tmp/voices
+      - name: Save to branch voices/latest
+        run: |
+          git config user.name "what-if-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -q --orphan voices/latest
+          git rm -rqf . && git clean -fdxq
+          cp /tmp/voices/* .
+          git add -A . && git commit -qm "Voice samples ${{ github.run_id }}" && git push -f origin voices/latest
