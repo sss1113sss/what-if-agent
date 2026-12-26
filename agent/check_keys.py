@@ -64,6 +64,9 @@ else:
             contents="Reply with the single word OK.")
         say("Gemini", bool((r.text or "").strip()), "(model answered)")
     except Exception as e:
-        say("Gemini", False, type(e).__name__ + ": " + str(e)[:200])
+        if "503" in str(e) or "UNAVAILABLE" in str(e):
+            say("Gemini", True, "(key accepted; the model was busy, the agent retries)")
+        else:
+          say("Gemini", False, type(e).__name__ + ": " + str(e)[:200])
 
 sys.exit(0 if ok else 1)

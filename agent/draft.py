@@ -90,19 +90,25 @@ def client():
     return genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 
+FALLBACK = os.environ.get("GEMINI_FALLBACK", "gemini-3.5-flash-lite")
+
+
 def ask(prompt, search=True):
+    import time
     from google.genai import types
     cfg = types.GenerateContentConfig(temperature=0.6,
                                       tools=[types.Tool(google_search=types.GoogleSearch())] if search else None)
+    gem = client()  # keep a reference, or the client closes before the request
     last = None
-    for _ in range(3):
+    for i, model in enumerate([MODEL, MODEL, FALLBACK, FALLBACK, MODEL]):
         try:
-            r = client().models.generate_content(model=MODEL, contents=prompt, config=cfg)
+            r = gem.models.generate_content(model=model, contents=prompt, config=cfg)
             if r.text:
                 return r.text
         except Exception as e:
             last = e
-            print("Gemini повтор:", repr(e)[:200])
+            print("Gemini повтор:", model, repr(e)[:200])
+            time.sleep(20 * (i + 1))
     raise RuntimeError(f"Gemini не ответил: {last!r}")
 
 
