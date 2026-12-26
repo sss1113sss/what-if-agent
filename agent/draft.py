@@ -76,6 +76,10 @@ VISUAL LINES (one before every 1 to 3 sentences; vary them, never the same kind 
 [compare: Side A: short | vs: Side B: short]
 [text: a short line on screen | sub: optional second line]
 [title: a big line]
+PICTURES: every visual line that is not a map ends with  | img: <3 to 6 words to search Wikimedia Commons>
+for a real old miniature, painting, engraving or a photo of the place or object (for example
+"Timur army miniature", "Yongle Emperor portrait", "Gur-e Amir", "Ming dynasty army"). Prefer art made in or near
+the period. Pick a different picture for each scene. Text on screen is only a short caption.
 Places for maps: use well-known cities. For any place that is not a big city, write Name@lat,lon
 (for example Otrar@42.852,68.303).
 """
@@ -201,6 +205,11 @@ def run(topic=None):
                 "CHECK: <claim, max 15 words> | <what sources say, in Russian> | <url>\n"
                 "If everything is confirmed, return the single word OK.\n\n" + text)
     notes = [l.strip() for l in check.splitlines() if l.strip().startswith("CHECK:")]
+    try:
+        import pictures
+        pictures.pin_file(path)
+    except Exception as e:
+        print("Картинки не подобрались:", repr(e)[:200])
     SF.set_status(path, "draft", {"topic": json.dumps(topic), "drafted": datetime.date.today().isoformat()})
     if notes:
         body = open(path, encoding="utf-8").read()

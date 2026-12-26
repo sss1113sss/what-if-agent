@@ -41,7 +41,7 @@ def _get(params, tries=6):
             return d
         except Exception as e:
             last = e
-            time.sleep(3 * (i + 1))
+            time.sleep((12 if "busy" in str(e) else 3) * (i + 1))
     raise RuntimeError(f"Wikimedia не ответила: {last!r}")
 
 
@@ -152,3 +152,29 @@ def resolve_doc(doc, cache):
                     if credit not in credits:
                         credits.append(credit)
     return credits
+
+
+def pin_file(path):
+    """In a script draft, turns every  img: <search words>  into  img: File:<exact name>  so the owner sees
+    which picture goes where, and the render step needs no search."""
+    import re as _re
+    text = open(path, encoding="utf-8").read()
+    used = set(_re.findall(r"img:\s*(File:[^|\]]+)", text))
+
+    def repl(m):
+        q = m.group(1).strip()
+        if q.startswith("File:"):
+            return m.group(0)
+        try:
+            cands = [c for c in search(q) if usable(c)]
+        except Exception as e:
+            print(f"  картинка «{q}»: {e}")
+            return m.group(0)
+        fresh = [c for c in cands if c["title"] not in used]
+        if not fresh:
+            return m.group(0)
+        used.add(fresh[0]["title"])
+        return "img: " + fresh[0]["title"]
+
+    text = _re.sub(r"img:\s*([^|\]]+)", repl, text)
+    open(path, "w", encoding="utf-8").write(text)
