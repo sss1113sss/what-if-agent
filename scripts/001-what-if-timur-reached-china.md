@@ -1,6 +1,6 @@
 ---
 title: What If Timur Had Reached China?
-status: draft
+status: approved
 thumb_text: What if Timur reached China?
 thumb_map: Samarkand > Otrar > Beijing
 description: |
@@ -41,8 +41,8 @@ Timur, known in Europe as Tamerlane, was born around 1336 near Samarkand. Over t
 [text: Gur-e Amir, Samarkand, 1941 | sub: Mikhail Gerasimov opens the tomb | img: File:Gur-e Amir in Samarkand.jpg]
 He was lame in his right leg. We know this for certain, because in 1941 the Soviet scientist Mikhail Gerasimov opened his tomb in Samarkand and found the old injuries on his bones.
 
-[YOUR TAKE]
-> Вы живёте в Самарканде. 3–4 предложения: как Тимура видят здесь сегодня и чем этот взгляд отличается от европейского «Тамерлана».
+[text: Amir Temur | sub: not "Tamerlane" here | img: File:Bibi-Khanym Mosque, Samarkand.jpg]
+Here in Samarkand, almost nobody says Tamerlane. That name comes from the Persian Timur-i Lang, Timur the Lame, and it reached Europe as the name of a monster. For us he is Amir Temur, the man whose Bibi-Khanym mosque and Gur-e Amir still shape this city's skyline. As a historian I try to hold both pictures at once: the builder of Samarkand was also the man who left towers of skulls at Isfahan and Baghdad.
 
 ## The Insult
 [map: Nanjing > Samarkand | title: An embassy, 1395]
@@ -66,8 +66,8 @@ Clavijo also wrote that people in Samarkand mocked the Chinese ruler with a nick
 [quote: make war on idolaters of China, hoping by that to obtain pardon of God for his former crimes | who: Sharaf ad-Din Ali Yazdi | img: File:Sharaf al-Din Ali Yazdi. Timur Besieges the Georgian Castle of Gortin. Miniature manuscripts (15th century).jpg]
 The Persian historian Sharaf ad-Din Ali Yazdi gave a more pious reason. He wrote that Timur wanted to make war on the idolaters of China, and so win God's pardon for his earlier crimes.
 
-[YOUR TAKE]
-> Как философ: что тут важнее, обида, вера или логика завоевателя, которому некуда больше идти? Одна мысль, 3–4 предложения.
+[text: Insult, faith, or logic? | img: File:Sharaf al-Din Ali Yazdi. Timur Besieges the Georgian Castle of Gortin. Miniature manuscripts (15th century).jpg]
+I don't think the insult, or even faith, explains this war. Timur's state ran on conquest: his army lived on plunder, and his commanders expected new campaigns. By 1404 he had sacked Delhi and Baghdad and defeated the Ottoman sultan at Ankara, so there was almost nowhere left to go but east. Faith gave the war its language and the insult gave it a story, but the machine itself could not stop.
 
 ## The Man on the Other Side
 [person: The Yongle Emperor | role: Zhu Di, on the throne from 1402 | img: File:Portrait assis de l'empereur Ming Chengzu.jpg]
@@ -105,8 +105,8 @@ Timur's armies were used to long marches. But every one of his great wars had be
 [number: ~70 | label: years old: Timur's age on the march | img: File:Portret van Timoer Lenk, RP-P-1905-4847.jpg]
 The second problem is age. Timur was nearly seventy. Even if he survived this illness, a campaign of a year or more would be a gamble on his health.
 
-[YOUR TAKE]
-> Ваша оценка как историка: дошла бы армия до границы Мин? Почему да или нет. Это главный момент ролика, говорите прямо.
+[map: Otrar > Turpan | title: My answer]
+My honest answer: yes, the army would probably have reached the Ming frontier. The road through Moghulistan was familiar ground, because Timur had campaigned there many times. But it would have arrived late, thinned by the cold, and led by a man of nearly seventy. Reaching the border is one thing; breaking into a large, well-defended empire is something else entirely.
 
 ## Scenario Two: The Clash
 [map: Jiayuguan > Beijing | title: The Ming frontier]
@@ -128,8 +128,8 @@ And Central Asia? In real history, Timur's empire split up soon after his death.
 [person: Ulugh Beg | role: Timur's grandson, astronomer and ruler | img: File:Ulugh Beg, Timurid painting 1425-50.jpg]
 That peace gave us something remarkable. In the 1420s Timur's grandson Ulugh Beg built his great observatory in Samarkand. Would a long war with China have left room for that?
 
-[YOUR TAKE]
-> Связь с сегодняшним днём: что Центральная Азия получила от того, что войны не случилось. 3–4 предложения.
+[text: What peace bought | img: File:Ulugh Beg, Timurid painting 1425-50.jpg]
+Because that war never happened, the fifteenth century in Central Asia became a century of science and art instead of one more great campaign. Shah Rukh and Ulugh Beg turned Herat and Samarkand into centres of learning, from Ulugh Beg's star catalogue to the painters of Herat. When my students walk past the remains of the observatory on Kohak hill, I tell them: this is what peace bought. Sometimes the most important event in history is the battle that never took place.
 
 ## The End
 [text: A winter cold did what no army could do | img: File:Tamerlane at Uffizi gallery.jpg]
