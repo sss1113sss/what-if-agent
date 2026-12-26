@@ -22,31 +22,99 @@ CHANNEL = os.environ.get("CHANNEL_NAME", "What If")
 
 
 # ------------------------------------------------------------------ timeline
+ONE_PASS = os.environ.get("ONE_PASS", "1") == "1"   # read a chapter in one go: smoother, more human voice
+
+
+def _norm(x):
+    return "".join(c for c in x.lower() if c.isalnum())
+
+
+def _align(texts, words):
+    """Index of the first spoken word of each scene, or None if the voice's words can't be matched."""
+    toks, owner = [], []
+    for k, tx in enumerate(texts):
+        for tok in tx.split():
+            n = _norm(tok)
+            if n:
+                toks.append(n)
+                owner.append(k)
+    first = [None] * len(texts)
+    j = matched = 0
+    for wi, (w, _, _) in enumerate(words):
+        n = _norm(w)
+        if not n:
+            continue
+        for look in range(j, min(j + 4, len(toks))):
+            if toks[look].startswith(n[:4]) or n.startswith(toks[look][:4]):
+                if first[owner[look]] is None:
+                    first[owner[look]] = wi
+                j = look + 1
+                matched += 1
+                break
+    if matched < 0.7 * len(toks) or any(f is None for f in first):
+        return None
+    if any(first[i] >= first[i + 1] for i in range(len(first) - 1)):
+        return None
+    return first
+
+
+def _voice_run(scenes, narrator, gap):
+    """Voices consecutive scenes. Returns [(pcm, words)] per scene, words relative to the scene start."""
+    texts = [sc["text"] for sc in scenes]
+    if ONE_PASS and len(scenes) > 1:
+        pcm, words = narrator.say(" ".join(texts))
+        first = _align(texts, words)
+        if first:
+            cuts = [0.0] + [max(0.0, words[f][1] - 0.06) for f in first[1:]] + [len(pcm) / SR]
+            out = []
+            for k in range(len(scenes)):
+                a, b = cuts[k], cuts[k + 1]
+                part = pcm[int(a * SR):int(b * SR)]
+                end = first[k + 1] if k + 1 < len(first) else len(words)
+                ws = [[w, s - a, e - a] for w, s, e in words[first[k]:end]]
+                if k == len(scenes) - 1:
+                    part = np.concatenate([part, np.zeros(int(gap * SR), np.float32)])
+                out.append((part, ws))
+            return out
+        print("  не удалось разметить главу по словам, озвучиваю по сценам")
+    out = []
+    for tx in texts:
+        pcm, words = narrator.say(tx)
+        out.append((np.concatenate([pcm, np.zeros(int(gap * SR), np.float32)]), words))
+    return out
+
+
 def timeline(chapters, narrator, short=False):
     """-> list of segments {vis, dur, start, words[(w, s, e) absolute]}, voice pcm, chapter marks."""
     segs, pcm_parts, marks, t = [], [], [], 0.0
+    gap = GAP * (0.6 if short else 1.0)
+
+    def add(vis, pcm, words, chapter):
+        nonlocal t
+        dur = len(pcm) / SR
+        segs.append({"vis": vis, "dur": dur, "start": t, "chapter": chapter,
+                     "words": [(w, s + t, e + t) for w, s, e in words]})
+        pcm_parts.append(pcm)
+        t += dur
+
     for ci, ch in enumerate(chapters):
         if not short and ci > 0 and ch["title"]:
             marks.append((t, ch["title"]))
-            segs.append({"vis": {"kind": "title", "main": ch["title"], "sub": f"Chapter {roman(ci)}"},
-                         "dur": CARD, "start": t, "words": [], "chapter": ch["title"]})
-            pcm_parts.append(np.zeros(int(CARD * SR), np.float32))
-            t += CARD
+            add({"kind": "title", "main": ch["title"], "sub": f"Chapter {roman(ci)}"},
+                np.zeros(int(CARD * SR), np.float32), [], ch["title"])
         elif ci == 0:
             marks.append((0.0, ch["title"] or "Intro"))
-        for sc in ch["scenes"]:
-            if sc["text"]:
-                pcm, words = narrator.say(sc["text"])
-                gap = GAP * (0.6 if short else 1.0)
-                dur = len(pcm) / SR + gap
-                pcm = np.concatenate([pcm, np.zeros(int(gap * SR), np.float32)])
-            else:
-                words, dur = [], 2.5
-                pcm = np.zeros(int(dur * SR), np.float32)
-            segs.append({"vis": sc["visual"], "dur": dur, "start": t, "chapter": ch["title"],
-                         "words": [(w, s + t, e + t) for w, s, e in words]})
-            pcm_parts.append(pcm)
-            t += dur
+        run = []
+        for sc in ch["scenes"] + [None]:
+            if sc is not None and sc["text"]:
+                run.append(sc)
+                continue
+            if run:
+                for sc_, (pcm, words) in zip(run, _voice_run(run, narrator, gap)):
+                    add(sc_["visual"], pcm, words, ch["title"])
+                run = []
+            if sc is not None:
+                add(sc["visual"], np.zeros(int(2.5 * SR), np.float32), [], ch["title"])
     return segs, np.concatenate(pcm_parts) if pcm_parts else np.zeros(1, np.float32), marks
 
 

@@ -12,7 +12,8 @@ SR = 24000
 ENGINE = os.environ.get("TTS_ENGINE", "kokoro")
 KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "bm_george")      # calm British male, a storyteller
 KOKORO_SPEED = float(os.environ.get("KOKORO_SPEED", "0.98"))
-EDGE_VOICE = os.environ.get("TTS_VOICE", "en-GB-RyanNeural")
+EDGE_VOICE = os.environ.get("TTS_VOICE", "en-US-GuyNeural")
+EDGE_RATE = os.environ.get("EDGE_RATE", "+0%")
 
 _kpipe = None
 
@@ -44,7 +45,7 @@ def _kokoro(text):
 async def _edge_async(text, path):
     import edge_tts
     words = []
-    com = edge_tts.Communicate(text, EDGE_VOICE, boundary="WordBoundary")
+    com = edge_tts.Communicate(text, EDGE_VOICE, rate=EDGE_RATE, boundary="WordBoundary")
     with open(path, "wb") as f:
         async for ch in com.stream():
             if ch["type"] == "audio":
