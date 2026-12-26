@@ -26,6 +26,10 @@ else:
             if v != v.strip(): notes.append("has spaces or line breaks around it")
             if "=" in v: notes.append("contains '=' (maybe the name was pasted too)")
             if " " in v.strip(): notes.append("contains a space")
+            import re
+            odd = len(re.findall(r"[^A-Za-z0-9_\-/.]", v.strip()))
+            if odd: notes.append(f"{odd} unusual characters inside")
+            if k == "YT_CLIENT_ID": notes.append("starts " + v.strip()[:17])
             print(f"     {k}: length {len(v)}, {'looks right' if good else 'should ' + want}"
                   + ("; " + "; ".join(notes) if notes else ""))
         from google.oauth2.credentials import Credentials
@@ -44,12 +48,17 @@ else:
         say("YouTube", False, type(e).__name__ + ": " + str(e)[:200])
 
 # Gemini: one tiny request.
+def flash_models(client):
+    names = [m.name for m in client.models.list() if "flash" in m.name and "generateContent" in (m.supported_actions or [])]
+    return names
+
 if not os.environ.get("GEMINI_API_KEY"):
     say("Gemini", False, "missing secret GEMINI_API_KEY")
 else:
     try:
         from google import genai
         client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        print("     flash models:", ", ".join(flash_models(client))[:600])
         r = client.models.generate_content(
             model=os.environ.get("GEMINI_MODEL") or "gemini-flash-latest",
             contents="Reply with the single word OK.")
