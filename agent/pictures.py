@@ -20,17 +20,28 @@ OK_LICENSES = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? ?[0-9.]*|cc-by(-sa
 BAD_WORDS = re.compile(r"\b(logo|icon|flag|coat of arms|map of|diagram|chart|stamp|coin|banknote|signature|svg)\b", re.I)
 
 
-def _get(params, tries=3):
+_last_call = [0.0]
+
+
+def _get(params, tries=6):
+    """Polite API call: at most ~1 request a second, retries when Wikimedia asks to slow down."""
     url = API + "?" + urllib.parse.urlencode(params)
     last = None
     for i in range(tries):
+        wait = 1.1 - (time.time() - _last_call[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[0] = time.time()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+                d = json.load(r)
+            if "error" in d:
+                raise RuntimeError(d["error"].get("code", "error"))
+            return d
         except Exception as e:
             last = e
-            time.sleep(2 * (i + 1))
+            time.sleep(3 * (i + 1))
     raise RuntimeError(f"Wikimedia не ответила: {last!r}")
 
 
