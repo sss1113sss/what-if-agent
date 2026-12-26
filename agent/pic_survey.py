@@ -16,7 +16,9 @@ def main(qfile, out):
     queries = [l.strip() for l in open(qfile) if l.strip() and not l.startswith("#")]
     for qi, q in enumerate(queries):
         try:
-            cands = [c for c in P.search(q, limit=20, width=400) if P.usable(c, 700)][:8]
+            raw = P.search(q, limit=20, width=400)
+            print("   raw", len(raw), "|", "; ".join(P.explain(c, 700) for c in raw[:10]))
+            cands = [c for c in raw if P.usable(c, 700)][:8]
         except Exception as e:
             print("fail", q, e)
             continue

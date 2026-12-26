@@ -648,6 +648,157 @@ def scene_end(vis, w, h, dur, seed):
     return _fade_in(img, w, h, dur, seed, bg, t_in=0.4)
 
 
+# ------------------------------------------------------------------ real pictures (Wikimedia Commons, own files)
+LIGHT = (240, 230, 206)
+
+
+def _grade(img):
+    """One look for every picture: warm, slightly faded, dark edges."""
+    g = img.convert("L").convert("RGB")
+    sep = Image.merge("RGB", [c.point(lambda v, k=k: min(255, int(v * k))) for c, k in
+                              zip(g.split(), (1.07, 0.96, 0.80))])
+    img = Image.blend(img, sep, 0.28)
+    w, h = img.size
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    v = 1 - 0.45 * np.clip((r - 0.6) / 0.8, 0, 1) ** 1.5
+    return Image.fromarray(np.clip(np.asarray(img, np.float32) * v[..., None], 0, 255).astype(np.uint8))
+
+
+def photo_base(path, bw, bh):
+    p = Image.open(path).convert("RGB")
+    portrait_frame = bh > bw
+    if portrait_frame and p.width > p.height * 0.9:
+        # vertical frame, wide picture: blurred fill behind, the whole picture in the upper middle
+        s = max(bw / p.width, bh / p.height)
+        bg = p.resize((int(p.width * s) + 1, int(p.height * s) + 1), Image.BILINEAR)
+        bg = bg.crop(((bg.width - bw) // 2, (bg.height - bh) // 2, (bg.width - bw) // 2 + bw, (bg.height - bh) // 2 + bh))
+        bg = bg.filter(ImageFilter.GaussianBlur(28))
+        bg = Image.blend(bg, Image.new("RGB", bg.size, (20, 16, 12)), 0.35)
+        s2 = bw * 1.25 / p.width
+        fg = p.resize((int(p.width * s2), int(p.height * s2)), Image.LANCZOS)
+        if fg.height > bh * 0.62:
+            s3 = bh * 0.62 / fg.height
+            fg = fg.resize((int(fg.width * s3), int(fg.height * s3)), Image.LANCZOS)
+        bg.paste(fg, ((bw - fg.width) // 2, int(bh * 0.36 - fg.height / 2)))
+        return _grade(bg)
+    s = max(bw / p.width, bh / p.height)
+    p = p.resize((int(p.width * s) + 1, int(p.height * s) + 1), Image.LANCZOS)
+    top = (p.height - bh) // 3 if p.height > p.width else (p.height - bh) // 2      # portraits: keep the face
+    p = p.crop(((p.width - bw) // 2, top, (p.width - bw) // 2 + bw, top + bh))
+    return _grade(p)
+
+
+def _shade(img, box, alpha=150, fade=True):
+    """Darkens a band so light text reads on any picture."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    layer = Image.new("L", img.size, 0)
+    d = ImageDraw.Draw(layer)
+    d.rectangle([x0, y0, x1, y1], fill=alpha)
+    if fade:
+        layer = layer.filter(ImageFilter.GaussianBlur(max(20, (y1 - y0) // 4)))
+    img.paste(Image.new("RGB", img.size, (14, 11, 8)), (0, 0), layer)
+    return img
+
+
+def _ltext(d, xy, text, fnt, fill=LIGHT, anchor="lm", stroke=3):
+    d.text(xy, text, font=fnt, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=(20, 15, 10))
+
+
+def scene_photo(vis, w, h, dur, seed):
+    bw, bh = int(w * ZOOM), int(h * ZOOM)
+    portrait = h > w
+    base = photo_base(vis["img_path"], bw, bh)
+    bg = base.copy()
+    img = base.copy()
+    kind = vis["kind"]
+    main = vis.get("main", "")
+    # what the viewer sees of the oversized frame (Ken Burns crops ~5% at each edge)
+    mx, my = bw * 0.08, bh * 0.08
+    if kind in ("number", "date"):
+        big = main if kind == "date" else main
+        sub = vis.get("label") or vis.get("place") or ""
+        _shade(img, (0, bh * (0.58 if not portrait else 0.62), bw, bh), 190)
+        d = ImageDraw.Draw(img)
+        nf, lines, size = fit_text(d, big, "title", bw * 0.8, bh * 0.16, int(bh * (0.07 if portrait else 0.11)), weight=800)
+        y = bh * (0.7 if not portrait else 0.72)
+        for ln in lines:
+            _ltext(d, (bw / 2, y), ln, nf, fill=(226, 180, 92), anchor="mm")
+            y += size * 1.1
+        if sub:
+            sf = font("body", int(bh * (0.03 if portrait else 0.045)), 600)
+            for ln in wrap(d, sub, sf, bw * 0.75):
+                _ltext(d, (bw / 2, y + sf.size * 0.2), ln, sf, anchor="mm", stroke=2)
+                y += sf.size * 1.2
+    elif kind == "quote":
+        _shade(img, (0, 0, bw, bh), 120, fade=False)
+        d = ImageDraw.Draw(img)
+        q = main.strip().strip('"“”')
+        qf, lines, size = fit_text(d, "“" + q + "”", "italic", bw * 0.76, bh * 0.45, int(bh * (0.05 if portrait else 0.07)))
+        y = bh * 0.5 - len(lines) * size * 1.25 / 2
+        for ln in lines:
+            _ltext(d, (bw / 2, y + size * 0.6), ln, qf, anchor="mm")
+            y += size * 1.25
+        if vis.get("who"):
+            wf = font("title", int(size * 0.5))
+            for ln in wrap(d, "— " + vis["who"], wf, bw * 0.8):
+                _ltext(d, (bw / 2, y + size * 0.6), ln, wf, fill=(226, 180, 92), anchor="mm", stroke=2)
+                y += wf.size * 1.3
+    elif kind in ("title", "end"):
+        _shade(img, (0, bh * 0.3, bw, bh * 0.75), 170)
+        d = ImageDraw.Draw(img)
+        tf, lines, size = fit_text(d, main, "title", bw * 0.8, bh * 0.3, int(bh * (0.065 if portrait else 0.1)))
+        y = bh * 0.52 - len(lines) * size * 1.15 / 2
+        if vis.get("sub"):
+            kf = font("italic", int(size * 0.5))
+            _ltext(d, (bw / 2, y - size * 0.45), vis["sub"], kf, fill=(226, 180, 92), anchor="mm", stroke=2)
+        for ln in lines:
+            _ltext(d, (bw / 2, y + size * 0.6), ln, tf, anchor="mm")
+            y += size * 1.15
+    elif kind == "compare":
+        _shade(img, (0, 0, bw, bh), 140, fade=False)
+        d = ImageDraw.Draw(img)
+        left = main
+        right = vis.get("vs") or (vis.get("extra") or [""])[0]
+        for i, txt in enumerate((left, right)):
+            head = txt.split(":")[0].strip()
+            rest = txt.split(":", 1)[1].strip() if ":" in txt else ""
+            cx = bw * (0.29 if i == 0 else 0.71) if not portrait else bw / 2
+            cy = bh * 0.45 if not portrait else bh * (0.38 if i == 0 else 0.6)
+            hf, hl, hs = fit_text(d, head, "title", bw * (0.36 if not portrait else 0.75), bh * 0.18, int(bh * (0.045 if portrait else 0.06)))
+            for k, ln in enumerate(hl):
+                _ltext(d, (cx, cy + k * hs * 1.15), ln, hf, fill=(226, 180, 92) if i == 0 else LIGHT, anchor="mm")
+            if rest:
+                bf = font("body", int(hs * 0.65), 600)
+                for k, ln in enumerate(wrap(d, rest, bf, bw * (0.34 if not portrait else 0.7))):
+                    _ltext(d, (cx, cy + len(hl) * hs * 1.15 + k * bf.size * 1.25), ln, bf, anchor="mm", stroke=2)
+        vf = font("title", int(bh * 0.05))
+        _ltext(d, (bw / 2, bh * (0.47 if not portrait else 0.49)), "VS", vf, fill=(226, 180, 92), anchor="mm")
+    else:
+        # text, person, image: a short caption in the lower left
+        cap = main if kind != "image" else vis.get("caption", "")
+        sub = vis.get("sub") or vis.get("role") or ""
+        if cap or sub:
+            _shade(img, (0, bh * (0.66 if not portrait else 0.6), bw, bh), 170)
+            d = ImageDraw.Draw(img)
+            cf, lines, size = fit_text(d, cap, "title", bw * (0.62 if not portrait else 0.8), bh * 0.14,
+                                       int(bh * (0.04 if portrait else 0.06)))
+            x = mx + bw * 0.02 if not portrait else bw / 2
+            anc = "lm" if not portrait else "mm"
+            y = bh * (0.79 if not portrait else 0.7)
+            for ln in lines:
+                _ltext(d, (x, y), ln, cf, anchor=anc)
+                y += size * 1.12
+            if sub:
+                sf = font("italic", int(size * 0.62))
+                d.line([(x if not portrait else bw / 2 - 60, y - size * 0.35), ((x + 120) if not portrait else bw / 2 + 60, y - size * 0.35)],
+                       fill=(226, 180, 92), width=3)
+                for ln in wrap(d, sub, sf, bw * 0.7):
+                    _ltext(d, (x, y + sf.size * 0.35), ln, sf, fill=(226, 180, 92), anchor=anc, stroke=2)
+                    y += sf.size * 1.2
+    return _fade_in(img, w, h, dur, seed, bg, t_in=0.6)
+
+
 KINDS = {
     "map": scene_map, "title": scene_title, "text": scene_text, "number": scene_number, "date": scene_date,
     "quote": scene_quote, "person": scene_person, "compare": scene_compare, "image": scene_image,
@@ -661,6 +812,8 @@ def build(vis, w, h, dur, seed):
         print(f"  неизвестный тип [{kind}:], показываю как текст")
         kind = "text"
     try:
+        if vis.get("img_path") and kind not in ("map", "clip"):
+            return scene_photo(dict(vis, kind=kind), w, h, dur, seed)
         return KINDS[kind](vis, w, h, dur, seed)
     except KeyError as e:
         raise

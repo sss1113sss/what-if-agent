@@ -35,7 +35,7 @@ def fmt_ts(t):
     return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
 
 
-def description(doc, marks=None, long_url=None):
+def description(doc, marks=None, long_url=None, credits=None):
     m = doc["meta"]
     parts = [str(m.get("description", "")).strip()]
     if long_url:
@@ -44,6 +44,9 @@ def description(doc, marks=None, long_url=None):
         parts += ["", "Chapters:"] + [f"{fmt_ts(t)} {title}" for t, title in marks]
     if doc["sources"]:
         parts += ["", "Sources:"] + [f"- {s}" for s in doc["sources"]]
+    credits = credits if credits is not None else doc.get("credits", [])
+    if credits:
+        parts += ["", "Pictures:"] + [f"- {c}" for c in credits]
     about = m.get("about") or os.environ.get("CHANNEL_ABOUT", "")
     if about:
         parts += ["", about]
@@ -97,6 +100,10 @@ def render(args):
         work = os.path.join(OUT, name)
         shutil.rmtree(work, ignore_errors=True)
         os.makedirs(work, exist_ok=True)
+        if not args.no_pictures:
+            import pictures
+            doc["credits"] = pictures.resolve_doc(doc, os.path.join(OUT, "_pictures"))
+            print(f"Картинок найдено: {len(doc['credits'])}")
         long_path, marks, seconds = B.build_long(doc, work, fake_voice=args.fake_voice)
         shorts = [] if args.no_shorts else B.build_shorts(doc, work, fake_voice=args.fake_voice)
         thumb = B.thumbnail(doc, os.path.join(work, "thumb.png"))
@@ -132,6 +139,7 @@ def main():
     ap.add_argument("--allow-placeholders", action="store_true", help="test: skip [YOUR TAKE] blocks")
     ap.add_argument("--fake-voice", action="store_true", help="test: silent voice, no model")
     ap.add_argument("--no-shorts", action="store_true")
+    ap.add_argument("--no-pictures", action="store_true", help="test: no Wikimedia pictures")
     ap.add_argument("--limit", type=int, default=1, help="how many approved scripts per run")
     ap.add_argument("--topic", help="draft: write about this topic instead of the next one in topics.txt")
     args = ap.parse_args()

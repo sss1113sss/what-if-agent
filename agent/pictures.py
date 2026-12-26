@@ -13,6 +13,7 @@ import time
 import urllib.parse
 import urllib.request
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "WhatIfHistoryAgent/1.0 (https://github.com/sss1113sss/what-if-agent)"
 OK_LICENSES = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? ?[0-9.]*|cc-by(-sa)?-[0-9.]+)", re.I)
@@ -57,16 +58,40 @@ def usable(c, min_w=900):
             and c["width"] >= min_w and not BAD_WORDS.search(c["title"]))
 
 
+def _infos(titles, width):
+    out = {}
+    for i in range(0, len(titles), 10):
+        d = _get({"action": "query", "titles": "|".join(titles[i:i + 10]), "prop": "imageinfo",
+                  "iiprop": "url|size|mime|extmetadata", "iiurlwidth": width, "format": "json"})
+        for p in (d.get("query") or {}).get("pages", {}).values():
+            if p.get("imageinfo"):
+                out[p["title"]] = _info(p)
+    return out
+
+
 def search(query, limit=12, width=2400):
-    props = {"prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": width, "format": "json"}
     if query.startswith("File:"):
-        d = _get({"action": "query", "titles": query, **props})
+        titles = [query]
     else:
-        d = _get({"action": "query", "generator": "search", "gsrsearch": query + " filetype:bitmap",
-                  "gsrnamespace": 6, "gsrlimit": limit, **props})
-    pages = list((d.get("query") or {}).get("pages", {}).values())
-    pages.sort(key=lambda p: p.get("index", 0))
-    return [_info(p) for p in pages]
+        d = _get({"action": "query", "list": "search", "srsearch": query + " filetype:bitmap", "srnamespace": 6,
+                  "srlimit": limit, "format": "json"})
+        titles = [x["title"] for x in (d.get("query") or {}).get("search", [])]
+    infos = _infos(titles, width) if titles else {}
+    return [infos[t] for t in titles if t in infos]
+
+
+def explain(c, min_w=900):
+    if not c["url"]:
+        return "no url"
+    if not OK_LICENSES.match(c["license"] or ""):
+        return "license " + (c["license"] or "?")
+    if c["mime"] not in ("image/jpeg", "image/png"):
+        return "mime " + c["mime"]
+    if c["width"] < min_w:
+        return f"small {c['width']}"
+    if BAD_WORDS.search(c["title"]):
+        return "bad word"
+    return "ok"
 
 
 def fetch(query, cache, used=None):
@@ -102,7 +127,10 @@ def resolve_doc(doc, cache):
     for part in parts:
         for ch in part:
             for sc in ch["scenes"]:
-                q = sc["visual"].get("img")
+                v = sc["visual"]
+                q = v.get("img")
+                if not q and v["kind"] == "image" and not os.path.exists(os.path.join(ROOT, "clips", v["main"])):
+                    q = v["main"]
                 if not q:
                     continue
                 if q not in memo:
