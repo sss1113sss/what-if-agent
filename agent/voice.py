@@ -70,15 +70,15 @@ def _edge(text, tmp):
 
 
 def _punct(text, words):
+    """edge-tts word timings come without punctuation; take each word's spelling from the script."""
     toks, out, j = text.split(), [], 0
+    norm = lambda x: "".join(c for c in x if c.isalnum()).lower()
     for w in words:
-        txt = w[0]
-        core = "".join(c for c in txt if c.isalnum()).lower()[:3]
-        while j < len(toks):
-            tok = toks[j]
-            j += 1
-            if "".join(c for c in tok if c.isalnum()).lower().startswith(core):
-                txt = tok
+        txt, core = w[0], norm(w[0])
+        for k in range(j, min(j + 5, len(toks))):
+            n = norm(toks[k])
+            if core and n and (n.startswith(core[:4]) or core.startswith(n[:4])):
+                txt, j = toks[k], k + 1
                 break
         out.append([txt, w[1], w[2]])
     return out

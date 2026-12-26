@@ -558,9 +558,13 @@ def scene_compare(vis, w, h, dur, seed):
             x, y = bw / 2, pos - bh * 0.08
         else:
             x, y = pos, bh * 0.32
-        d.text((x, y), head.strip(), font=hf, fill=RED if i == 0 else INK, anchor="mm")
-        for j, ln in enumerate(wrap(d, rest.strip(), bf, bw * (0.7 if portrait else 0.36))):
-            d.text((x, y + hf.size * 1.1 + j * bf.size * 1.25), ln, font=bf, fill=INK, anchor="mm")
+        colw = bw * (0.7 if portrait else 0.36)
+        hf2, hlines, hsize = fit_text(d, head.strip(), "title", colw, bh * 0.2, hf.size)
+        for k, ln in enumerate(hlines):
+            d.text((x, y + k * hsize * 1.15), ln, font=hf2, fill=RED if i == 0 else INK, anchor="mm")
+        y += (len(hlines) - 1) * hsize * 1.15
+        for j, ln in enumerate(wrap(d, rest.strip(), bf, colw)):
+            d.text((x, y + hsize * 1.1 + j * bf.size * 1.25), ln, font=bf, fill=INK, anchor="mm")
     if portrait:
         ornament_rule(d, bw / 2, bh * 0.48, bw * 0.2)
     else:
