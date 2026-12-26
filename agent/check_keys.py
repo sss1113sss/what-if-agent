@@ -15,6 +15,19 @@ if missing:
     say("YouTube", False, "missing secrets: " + ", ".join(missing))
 else:
     try:
+        for k, want in (("YT_CLIENT_ID", "ends with .apps.googleusercontent.com"),
+                        ("YT_CLIENT_SECRET", "starts with GOCSPX-"),
+                        ("YT_REFRESH_TOKEN", "starts with 1//")):
+            v = os.environ[k]
+            good = {"YT_CLIENT_ID": v.strip().endswith(".apps.googleusercontent.com"),
+                    "YT_CLIENT_SECRET": v.strip().startswith("GOCSPX-"),
+                    "YT_REFRESH_TOKEN": v.strip().startswith("1//")}[k]
+            notes = []
+            if v != v.strip(): notes.append("has spaces or line breaks around it")
+            if "=" in v: notes.append("contains '=' (maybe the name was pasted too)")
+            if " " in v.strip(): notes.append("contains a space")
+            print(f"     {k}: length {len(v)}, {'looks right' if good else 'should ' + want}"
+                  + ("; " + "; ".join(notes) if notes else ""))
         from google.oauth2.credentials import Credentials
         from google.auth.transport.requests import Request
         c = Credentials(token=None, refresh_token=os.environ["YT_REFRESH_TOKEN"],
@@ -36,7 +49,8 @@ if not os.environ.get("GEMINI_API_KEY"):
 else:
     try:
         from google import genai
-        r = genai.Client(api_key=os.environ["GEMINI_API_KEY"]).models.generate_content(
+        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        r = client.models.generate_content(
             model=os.environ.get("GEMINI_MODEL") or "gemini-flash-latest",
             contents="Reply with the single word OK.")
         say("Gemini", bool((r.text or "").strip()), "(model answered)")
