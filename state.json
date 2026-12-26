@@ -2,9 +2,18 @@
   "videos": {
     "001-what-if-timur-reached-china": {
       "title": "What If Timur Had Reached China?",
-      "minutes": 7.4,
-      "shorts": [],
-      "last_test": true
+      "minutes": 8.1,
+      "shorts": [
+        "He marched on China with 200,000 men. He never arrived.",
+        "Timur called China's emperor \"a robber and a bad man\"",
+        "1,500 men went to Samarkand. 17 came home."
+      ],
+      "long_id": "DN3s0GD17y4",
+      "short_ids": [
+        "p9nUGkmFpgI",
+        "Y6n9OTtiUmk",
+        "dSNplVuSMqI"
+      ]
     }
   }
 }
