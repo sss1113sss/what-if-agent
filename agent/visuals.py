@@ -677,10 +677,10 @@ def photo_base(path, bw, bh):
         bg = Image.blend(bg, Image.new("RGB", bg.size, (20, 16, 12)), 0.35)
         s2 = bw * 1.25 / p.width
         fg = p.resize((int(p.width * s2), int(p.height * s2)), Image.LANCZOS)
-        if fg.height > bh * 0.62:
-            s3 = bh * 0.62 / fg.height
+        if fg.height > bh * 0.5:
+            s3 = bh * 0.5 / fg.height
             fg = fg.resize((int(fg.width * s3), int(fg.height * s3)), Image.LANCZOS)
-        bg.paste(fg, ((bw - fg.width) // 2, int(bh * 0.36 - fg.height / 2)))
+        bg.paste(fg, ((bw - fg.width) // 2, int(bh * 0.31 - fg.height / 2)))
         return _grade(bg)
     s = max(bw / p.width, bh / p.height)
     p = p.resize((int(p.width * s) + 1, int(p.height * s) + 1), Image.LANCZOS)
@@ -718,10 +718,10 @@ def scene_photo(vis, w, h, dur, seed):
     if kind in ("number", "date"):
         big = main if kind == "date" else main
         sub = vis.get("label") or vis.get("place") or ""
-        _shade(img, (0, bh * (0.58 if not portrait else 0.62), bw, bh), 190)
+        _shade(img, (0, bh * (0.58 if not portrait else 0.54), bw, bh * (1.0 if not portrait else 0.78)), 190)
         d = ImageDraw.Draw(img)
         nf, lines, size = fit_text(d, big, "title", bw * 0.8, bh * 0.16, int(bh * (0.07 if portrait else 0.11)), weight=800)
-        y = bh * (0.7 if not portrait else 0.72)
+        y = bh * (0.7 if not portrait else 0.63)
         for ln in lines:
             _ltext(d, (bw / 2, y), ln, nf, fill=(226, 180, 92), anchor="mm")
             y += size * 1.1
@@ -731,7 +731,8 @@ def scene_photo(vis, w, h, dur, seed):
                 _ltext(d, (bw / 2, y + sf.size * 0.2), ln, sf, anchor="mm", stroke=2)
                 y += sf.size * 1.2
     elif kind == "quote":
-        _shade(img, (0, 0, bw, bh), 120, fade=False)
+        _shade(img, (0, 0, bw, bh), 95, fade=False)
+        _shade(img, (0, bh * 0.3, bw, bh * 0.7), 150)
         d = ImageDraw.Draw(img)
         q = main.strip().strip('"“”')
         qf, lines, size = fit_text(d, "“" + q + "”", "italic", bw * 0.76, bh * 0.45, int(bh * (0.05 if portrait else 0.07)))

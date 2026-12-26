@@ -49,6 +49,11 @@ def _clean(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
 
 
+def _dedupe(t):
+    h = len(t) // 2
+    return t[:h] if len(t) % 2 == 0 and t[:h] == t[h:] else t
+
+
 def _info(page):
     ii = (page.get("imageinfo") or [{}])[0]
     m = ii.get("extmetadata", {})
@@ -59,7 +64,7 @@ def _info(page):
         "page": ii.get("descriptionurl", ""),
         "width": ii.get("width", 0), "height": ii.get("height", 0),
         "license": lic,
-        "artist": _clean(m.get("Artist", {}).get("value", ""))[:80],
+        "artist": _dedupe(_clean(m.get("Artist", {}).get("value", "")))[:80],
         "mime": ii.get("mime", ""),
     }
 
