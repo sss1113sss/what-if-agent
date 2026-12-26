@@ -1,4 +1,4 @@
-"""Narrator voice: Kokoro-82M (free, runs on the CPU of GitHub Actions), edge-tts as a spare.
+"""Narrator voice: Microsoft neural voice via edge-tts (Brian, picked by the owner), Kokoro as a spare.
 
 One voice per video: if Kokoro fails anywhere, the whole video is voiced again with the spare,
 or the run stops when REQUIRE_KOKORO=1, so a video never mixes two narrators."""
@@ -9,10 +9,10 @@ import subprocess
 import numpy as np
 
 SR = 24000
-ENGINE = os.environ.get("TTS_ENGINE", "kokoro")
+ENGINE = os.environ.get("TTS_ENGINE", "edge")
 KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "bm_george")      # calm British male, a storyteller
 KOKORO_SPEED = float(os.environ.get("KOKORO_SPEED", "0.98"))
-EDGE_VOICE = os.environ.get("TTS_VOICE", "en-US-GuyNeural")
+EDGE_VOICE = os.environ.get("TTS_VOICE", "en-US-BrianMultilingualNeural")
 EDGE_RATE = os.environ.get("EDGE_RATE", "+0%")
 
 _kpipe = None

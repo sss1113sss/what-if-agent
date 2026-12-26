@@ -81,8 +81,10 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'bm_george' }}
           KOKORO_SPEED: ${{ vars.KOKORO_SPEED || '0.98' }}
-          TTS_ENGINE: ${{ vars.TTS_ENGINE || 'kokoro' }}
-          REQUIRE_KOKORO: "1"
+          TTS_ENGINE: ${{ vars.TTS_ENGINE || 'edge' }}
+          TTS_VOICE: ${{ vars.TTS_VOICE || 'en-US-BrianMultilingualNeural' }}
+          EDGE_RATE: ${{ vars.EDGE_RATE || '+0%' }}
+          REQUIRE_KOKORO: "0"
           MUSIC_VOLUME: ${{ vars.MUSIC_VOLUME || '0.10' }}
           CHANNEL_ABOUT: ${{ vars.CHANNEL_ABOUT }}
           PYTHONUNBUFFERED: "1"
