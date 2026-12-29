@@ -1,6 +1,6 @@
 ---
 title: What If Ulugh Beg Had Not Been Murdered in 1449?
-status: draft
+status: approved
 thumb_text: What if Ulugh Beg survived?
 thumb_map: Samarkand > Bukhara > Balkh
 description: |
@@ -50,12 +50,13 @@ His father Shah Rukh took control of the empire in 1405 and established a peacef
 Ulugh Beg did not inherit his grandfather's thirst for endless bloody expansion. Instead, he wanted to turn Samarkand into the leading scientific center of the Islamic world, completing his famous madrasa on Registan Square in 1420.
 
 [quote: Seeking knowledge is a duty for every Muslim | who: Inscription on Ulugh Beg Madrasah portal | img: Ulugh Beg Madrasah portal inscription]
-Over the grand entrance portal, he had workmen carve the famous words: [quote: Seeking knowledge is a duty for every Muslim]. He did not just fund the institution; he personally lectured on advanced mathematics and geometry inside its vaulted classrooms.
+Over the grand entrance portal, he had workmen carve the words: seeking knowledge is a duty for every Muslim. He did not just fund the institution; he personally lectured on advanced mathematics and geometry inside its vaulted classrooms.
 
 [text: Teaching under the turquoise domes | img: Registan square Samarkand today]
 Scholars from across Eurasia traveled thousands of kilometers to attend his lectures under the turquoise domes of Samarkand.
-[YOUR TAKE]
-> Поделитесь вашим личным мнением как преподавателя из Самарканда о том, каково это — каждый день видеть медресе Улугбека и преподавать в его тени.
+
+[text: In Ulugh Beg's shadow | img: Registan square Samarkand today]
+I teach history and philosophy in Samarkand, and almost every week I walk past the madrasa Ulugh Beg finished in 1420. What still strikes me is not the tilework, beautiful as it is, but the idea behind it: a ruler who believed that mathematics and astronomy were worth as much as conquest. My students sometimes ask whether that idea survived him. This video is my attempt at an honest answer.
 
 ## The Observatory on Kohak Hill
 [map: Samarkand > Kohak Hill@39.675,66.994 | title: The Mountain of Observation]
@@ -68,15 +69,16 @@ Inside sat a gigantic meridian instrument, the Fakhri sextant, carved straight i
 Ulugh Beg assembled a dream team of mathematicians, including Jamshid al-Kashi, who calculated pi to sixteen decimal places, and the young prodigy Ali Qushji. In letters home to Persia, al-Kashi wrote that Ulugh Beg could solve complex planetary positions in his head while riding a horse.
 
 [compare: Solar year by Ulugh Beg: 365d 5h 49m 15s | vs: Modern measurement: 365d 5h 48m 45s | img: Islamic astrolabe brass 15th century]
-In 1437, the team published the *Zij-i Sultani*, cataloguing one thousand and eighteen fixed stars with astonishing precision. They calculated the precise length of the solar year as 365 days, 5 hours, 49 minutes, and 15 seconds, off by only thirty seconds from modern satellite measurements.
+In 1437, the team published the Zij-i Sultani, cataloguing one thousand and eighteen fixed stars with astonishing precision. They calculated the precise length of the solar year as 365 days, 5 hours, 49 minutes, and 15 seconds, off by only thirty seconds from modern satellite measurements.
 
-[quote: the most accurate standard on earth for over a century | who: Historian Francis Robinson | img: Zij-i Sultani astronomical manuscript]
-Historian Francis Robinson noted that Ulugh Beg's stellar positions remained [quote: the most accurate standard on earth for over a century].
+[text: Read for centuries | sub: Printed at Oxford in 1665 | img: Zij-i Sultani astronomical manuscript]
+His star catalogue was copied and studied for centuries, and in 1665 it was even printed at Oxford in a Latin translation.
 
 [text: Scientific life on Kohak Hill | img: Kohak Hill observatory site]
-Every night, astronomers gathered on the flat roof of the tower to record planetary movements with unheard-of exactness.
-[YOUR TAKE]
-> Расскажите, как астрономы Улугбека работали ночью на холме Кухак и почему этот научный городок был уникален для XV века.
+On clear nights, astronomers worked at the great stone arc, recording the positions of the Sun, the planets and the stars.
+
+[text: A team, not a genius | img: Kohak Hill observatory site]
+What made Kohak Hill unique was not one brilliant man but a team. Ulugh Beg worked with mathematicians like Qadi Zada al-Rumi and Ali Qushji, and at the heart of the building was an enormous stone arc cut deep into the hill, so that every degree could be measured with care. In an age without telescopes, size was precision. That is why their numbers held up for so long.
 
 ## The Dynastic Collapse
 [date: March 1447 | place: Rayy, Iran | img: Shah Rukh tomb Herat]
@@ -109,8 +111,9 @@ Instead of falling into ruin, the observatory on Kohak Hill would have remained 
 
 [text: State support vs scientific survival | img: Ulugh Beg observatory model]
 Samarkand would have maintained its reputation as the mathematical capital of Asia well into the sixteenth century.
-[YOUR TAKE]
-> Оцените, смогла бы научная школа Самарканда выжить без личного участия и финансирования правителя, если бы Улугбек остался жив.
+
+[text: Would it have lasted? | img: Ulugh Beg observatory model]
+Honestly, I am not sure the school would have survived even if he had lived. Science in the fifteenth century lived on a patron's purse, and Ulugh Beg was a ruler who had already lost battles and was losing his grip on power. A living Ulugh Beg buys the observatory a few more decades. To last for centuries, it needed something no single ruler can give: institutions that do not die with their founder.
 
 ## Scenario Two: The Scholar King in Exile
 [map: Samarkand > Herat | title: Scenario Two: Banishment to the South]
@@ -122,13 +125,14 @@ In the late fifteenth century, Herat developed into the cultural jewel of the Ti
 [text: The cultural heart of Khorasan | sub: Herat in the late 15th century | img: Herat Citadel stone walls]
 Living in Herat, an exiled Ulugh Beg would have joined forces with Mir Ali Shir Nava'i, the great founder of Chagatai Turkic literature.
 
-[quote: a court where poets, architects, and scholars worked in close cooperation | who: Historian Maria Subtelny | img: Timurid illustrated poetry manuscript]
-As historian Maria Subtelny observed, Herat was [quote: a court where poets, architects, and scholars worked in close cooperation].
+[text: Poets, builders and scholars | img: Timurid illustrated poetry manuscript]
+In the late fifteenth century, the court of Herat gathered poets, architects, painters and scholars around the same patrons.
 
 [compare: Real history: Science separated from literature | vs: Alternate: Scientific vocabulary in Chagatai Turkic | img: Timurid court miniature Herat]
 If Ulugh Beg had brought his mathematical expertise to Herat's literary revival, scientific treatises would have been translated into Turkic alongside Persian. That synthesis could have created an early modern scientific language for all of Central Asia.
-[YOUR TAKE]
-> Напишите о том, как союз математики и поэзии в Герате мог бы изменить развитие всей среднеазиатской культуры и её языка.
+
+[text: A sentence Herat started | img: Timurid court miniature Herat]
+This is the scenario I find most tempting. Navoi argued that Turkic could be a language of great literature, not only of soldiers. Put Ulugh Beg's tables next to Navoi's poems, and you can imagine Chagatai becoming a language of science too. It did not happen, and for centuries scholarship here stayed in Persian and Arabic. Today, when my students write about science in Uzbek, they are finishing a sentence that Herat started.
 
 ## Scenario Three: What Changes for the World?
 [map: Samarkand > Istanbul > Oxford@51.752,-1.258 | title: Scenario Three: The Western Connection]
@@ -148,10 +152,10 @@ The real loss was internal. If Ulugh Beg's school had survived, Central Asia mig
 Real history was far colder. Just six months after Ulugh Beg was murdered, his treacherous son Abd al-Latif was assassinated by soldiers loyal to the old king's memory.
 
 [person: Babur | role: Founder of the Mughal Empire | img: Babur emperor Mughal miniature]
-Decades later, Babur, founder of the Mughal Empire, visited Samarkand and wrote about Ulugh Beg's observatory with deep admiration in his autobiography, the *Baburnama*.
+Decades later, Babur, founder of the Mughal Empire, visited Samarkand and wrote about Ulugh Beg's observatory with deep admiration in his autobiography, the Baburnama.
 
 [quote: Another of Ulugh Beg's fine buildings is the observatory, situated on the skirt of the Kohak Hill | who: Babur in the Baburnama | img: Baburnama manuscript page miniature]
-Babur recorded: [quote: Another of Ulugh Beg's fine buildings is the observatory, situated on the skirt of the Kohak Hill].
+Babur wrote that another of Ulugh Beg's fine buildings was the observatory on the slope of Kohak Hill.
 
 [title: The archaeologist's clue | sub: Vasily Vyatkin uncovers the arc in 1908 | img: Gur-e Amir interior tomb]
 For centuries, the exact location of the subterranean sextant remained a mystery. In 1908, Russian archaeologist Vasily Vyatkin used a seventeenth-century legal deed to discover the buried trench on Kohak Hill. In 1941, Soviet scientists examined Ulugh Beg's skeleton in the Gur-e Amir mausoleum, confirming the fatal blade mark on his neck vertebrae.
