@@ -1,0 +1,31 @@
+name: Publish Golden Acres trailer
+on:
+  push:
+    branches: ["publish/golden-acres-trailer"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth
+      - name: Upload to YouTube
+        env:
+          PYTHONUNBUFFERED: "1"
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 publish/upload.py
+      - name: Save result to the branch
+        if: always()
+        run: |
+          if [ -f publish/result.json ]; then
+            git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+            git add publish/result.json && git commit -m "Trailer published" && git push || true
+          fi
