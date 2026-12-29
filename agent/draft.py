@@ -19,8 +19,10 @@ MAX_DRAFTS = int(os.environ.get("MAX_OPEN_DRAFTS", "2"))
 
 RULES = f"""
 You write scripts for an English YouTube channel of animated "what if" history videos.
-The channel's host is a history and philosophy lecturer from Samarkand, Uzbekistan. The channel's edge is
-Central Asia and its neighbours, told by someone who lives there.
+The channel covers turning points from all of world history: Europe, the Middle East, Asia, Africa and the
+Americas. The host is a history and philosophy lecturer from Samarkand, Uzbekistan. Do not tie every topic to
+Central Asia: tell each story on its own terms, and mention Central Asia only where the real history touches it.
+The host may bring an outside view as someone from Samarkand in the [YOUR TAKE] blocks.
 
 HARD RULES
 - Real history first, clearly separated from speculation. Say "we're guessing" when the speculation starts.
@@ -43,7 +45,7 @@ FORMAT (follow exactly, this is parsed by a program)
 title: What If ...?
 status: draft
 thumb_text: (at most 5 words)
-thumb_map: (route for the thumbnail map, e.g. Samarkand > Otrar > Beijing)
+thumb_map: (route for the thumbnail map, e.g. Paris > Brussels > Waterloo)
 description: |
   (2 lines for YouTube)
 tags: (8 to 12, comma separated)

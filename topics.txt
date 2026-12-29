@@ -1,9 +1,20 @@
 # Темы по очереди. Агент берёт первую, по которой ещё нет сценария. Строки с # пропускаются.
+# С 29 декабря: история всего мира, Центральная Азия примерно каждой четвёртой темой.
 What If Timur Had Reached China?
 What If Ulugh Beg Had Not Been Murdered in 1449?
-What If Babur Had Kept Samarkand?
-What If the Mongols Hadn't Turned Back From Europe in 1242?
+What If the Library of Alexandria Had Never Burned?
 What If Napoleon Had Won at Waterloo?
+What If Zheng He's Treasure Fleets Had Kept Sailing?
+What If the Mongols Hadn't Turned Back From Europe in 1242?
+What If Alexander the Great Had Lived Another 20 Years?
+What If the Aztecs Had Defeated Cortés?
+What If Constantinople Had Not Fallen in 1453?
+What If Babur Had Kept Samarkand?
+What If Hannibal Had Marched on Rome After Cannae?
+What If the Black Death Had Never Reached Europe?
+What If the Spanish Armada Had Landed in England?
 What If the Khwarazmian Shah Had Not Killed Genghis Khan's Envoys?
+What If Rome Had Never Fallen?
+What If the Ottomans Had Taken Vienna in 1683?
 What If Amir Timur Had Lost at Ankara in 1402?
 What If the Silk Road Had Never Lost Its Trade to the Sea Routes?
