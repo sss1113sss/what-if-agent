@@ -1,6 +1,6 @@
 ---
 title: What If Ulugh Beg Had Not Been Murdered in 1449?
-status: approved
+status: uploaded
 thumb_text: What if Ulugh Beg survived?
 thumb_map: Samarkand > Bukhara > Balkh
 description: |
@@ -9,6 +9,7 @@ description: |
 tags: ulugh beg, timur, samarkand, central asia, astronomy, silk road, what if history, alternate history, timurid dynasty
 topic: "What If Ulugh Beg Had Not Been Murdered in 1449?"
 drafted: 2026-12-29
+video: https://youtu.be/hI64pLMgOAU
 ---
 
 > Как пользоваться: правьте текст как хотите. Строки с ">" не читаются вслух, это заметки.
