@@ -139,6 +139,8 @@ def fetch(query, cache, used=None):
 def resolve_doc(doc, cache):
     """Downloads a picture for every scene that asks for one (img:). Returns the list of credits."""
     credits, used, memo = [], set(), {}
+    started = time.time()
+    budget = int(os.environ.get("PICTURE_BUDGET_SECONDS", "900"))
     parts = [doc["video"]] + [[s] for s in doc["shorts"]]
     for part in parts:
         for ch in part:
@@ -150,7 +152,11 @@ def resolve_doc(doc, cache):
                 if not q:
                     continue
                 if q not in memo:
-                    memo[q] = fetch(q, cache, used)
+                    if not q.startswith("File:") and time.time() - started > budget:
+                        print(f"  картинка «{q}»: время на поиск вышло, будет карточка без картинки")
+                        memo[q] = (None, None)
+                    else:
+                        memo[q] = fetch(q, cache, used)
                 path, credit = memo[q]
                 if path:
                     sc["visual"]["img_path"] = path
