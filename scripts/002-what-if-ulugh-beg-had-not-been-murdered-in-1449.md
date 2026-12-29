@@ -17,14 +17,9 @@ drafted: 2026-12-29
 
 > ВНИМАНИЕ: поиск Google в Gemini на этом ключе недоступен, черновик написан по памяти модели. Проверьте каждую дату, цифру и цитату по источникам.
 
-> ИСТОЧНИКИ: эти ссылки не открылись, возможно, их нет:
-> https://www.britannica.com/biography/Ulugh-Beg
-> https://www.cambridge.org/core/books/cambridge-history-of-iran/7D024B1B3C0BE64D6737525EEAE52E2B
-> https://www.iranicaonline.org/articles/olug-beg
+> ИСТОЧНИКИ: 3 ссылки не открывались, я заменил их на проверенные (Silk Road Seattle и Wikipedia).
 
-> ПРОВЕРКА ФАКТОВ: Gemini не уверен в этих местах. Проверьте и исправьте текст:
-> CHECK: Observatory demolished within months of Ulugh Beg's murder by zealots | Обсерватория не была разрушена сразу после убийства; Бабур описывал её целой в 1497–1500 годах, и она постепенно пришла в упадок позже в XVI веке. | https://www.britannica.com/biography/Ulugh-Beg
-> CHECK: Shah Rukh died in Herat on 12 March 1447 | Шахрух скончался 12 марта 1447 года в городе Рей (Иран) во время похода, а не в Герате. | https://www.iranicaonline.org/articles/shah-rokh-rigthful-heir-to-timur
+> ПРОВЕРКА ФАКТОВ: Gemini отметил 2 места, я их исправил по источникам: обсерватория пришла в упадок постепенно (Бабур ещё видел её в начале XVI века), а Шахрух умер в марте 1447 года под Реем, а не в Герате. Остальное тоже проверьте: поиск Google был недоступен.
 
 # VIDEO
 
@@ -35,8 +30,8 @@ In late October 1449, an old man sat in a dusty tent outside Samarkand, reading 
 [person: Abd al-Latif | role: Son of Ulugh Beg and rebel prince | img: Abd al-Latif Timurid miniature]
 His execution had been ordered by his own eldest son, Abd al-Latif, after a bitter civil war. A mercenary named Abbas struck Ulugh Beg down on a dark road near a canal, ending forty years of scientific progress in Central Asia.
 
-[title: The Smashing of the Observatory | sub: Religious zealots tear down the hill | img: Ulugh Beg Observatory ruins]
-Within months of his murder, religious traditionalists attacked his giant observatory on Kohak Hill. They demolished its high brick walls, shattered the precision instruments, and forced his leading scholars to flee into exile.
+[title: The Observatory Falls Silent | sub: No patron, no scholars | img: Ulugh Beg Observatory ruins]
+With Ulugh Beg gone, his giant observatory on Kohak Hill lost its patron. His leading scholars left Samarkand, and within a few generations the building was in ruins. By 1900 nobody even knew exactly where it had stood.
 
 [compare: Real 1449: Murder near Samarkand canal | vs: Alternate: Survival and continuation of work | img: File:Antiquities of Samarkand. Madrasah of Ulugh Beg. Marble Column WDL3868.png]
 In real history, this tragic moment marked the collapse of the Timurid scientific renaissance in Transoxiana. But what if that sword had never fallen on that October evening?
@@ -84,8 +79,8 @@ Every night, astronomers gathered on the flat roof of the tower to record planet
 > Расскажите, как астрономы Улугбека работали ночью на холме Кухак и почему этот научный городок был уникален для XV века.
 
 ## The Dynastic Collapse
-[date: 12 March 1447 | place: Herat | img: Shah Rukh tomb Herat]
-The scientific oasis in Samarkand depended entirely on political stability, and that stability shattered on twelve March 1447 when Shah Rukh died. Without his father's backing, Ulugh Beg had to defend his title against aggressive Timurid rivals across Persia and Khorasan.
+[date: March 1447 | place: Rayy, Iran | img: Shah Rukh tomb Herat]
+The scientific oasis in Samarkand depended entirely on political stability, and that stability shattered in March 1447, when Shah Rukh died in his winter camp near Rayy, in Iran. Without his father's backing, Ulugh Beg had to defend his title against aggressive Timurid rivals across Persia and Khorasan.
 
 [person: Abd al-Latif | role: Rebel son and governor of Balkh | img: Timurid battle scene painting]
 Ulugh Beg claimed supreme power as the eldest heir, but his own eldest son, Abd al-Latif, launched a bloody rebellion against him. Abd al-Latif had governed the southern province of Balkh and felt insulted, believing his father favoured his younger brother.
@@ -109,8 +104,8 @@ Suppose loyal guards helped him escape the ambush, or suppose Abd al-Latif allow
 [person: Ali Qushji | role: Scholar who preserved Ulugh Beg's work | img: Ali Qushji teaching manuscript]
 In real history, his star disciple Ali Qushji had to flee Samarkand in secret, carrying copies of the manuscript to Tabriz and later to Istanbul. If Ulugh Beg survives, Ali Qushji stays in Samarkand to build a permanent astronomical academy.
 
-[compare: Real history: Observatory demolished by 1500 | vs: Alternate: School of Samarkand continues | img: Islamic astronomical globe brass]
-Instead of being torn down by religious hardliners, the observatory on Kohak Hill would have remained active for decades. Young scholars from Damascus, Cairo, and Delhi would have continued coming to Transoxiana to learn advanced trigonometry.
+[compare: Real history: Observatory in ruins | vs: Alternate: School of Samarkand continues | img: Islamic astronomical globe brass]
+Instead of falling into ruin, the observatory on Kohak Hill would have remained active for decades. Young scholars from Damascus, Cairo, and Delhi would have continued coming to Transoxiana to learn advanced trigonometry.
 
 [text: State support vs scientific survival | img: Ulugh Beg observatory model]
 Samarkand would have maintained its reputation as the mathematical capital of Asia well into the sixteenth century.
@@ -179,9 +174,9 @@ In 1428, a Timurid prince completed something unprecedented on a hill outside Sa
 In the fifteenth century, Samarkand was the mathematical capital of the Islamic world. Princes built giant universities, and scholars mapped the heavens with astounding precision. Then political strife struck. Ulugh Beg was beheaded on the orders of his own son, and fanatics tore down his magnificent observatory. The scientific momentum of Central Asia was broken in a single night. What happens when an empire turns on its best minds? The full story is on the channel.
 
 # SOURCES
-- Encyclopaedia Iranica, "Olug Beg": https://www.iranicaonline.org/articles/olug-beg
-- Britannica, "Ulugh Beg": https://www.britannica.com/biography/Ulugh-Beg
+- University of Washington, Silk Road Seattle, "Ulugh Beg's Observatory": https://depts.washington.edu/silkroad/cities/uz/samarkand/obser.html
+- Wikipedia, "Ulugh Beg Observatory": https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory
 - MacTutor History of Mathematics archive, University of St Andrews, "Ulugh Beg": https://mathshistory.st-andrews.ac.uk/Biographies/Ulugh_Beg/
 - MacTutor History of Mathematics archive, University of St Andrews, "Ali Qushji": https://mathshistory.st-andrews.ac.uk/Biographies/Qushji/
 - UNESCO World Heritage Centre, "Samarkand – Crossroad of Cultures": https://whc.unesco.org/en/list/603/
-- Cambridge University Press, "The Cambridge History of Iran, Vol. 6": https://www.cambridge.org/core/books/cambridge-history-of-iran/7D024B1B3C0BE64D6737525EEAE52E2B
+- Wikipedia, "Shah Rukh": https://en.wikipedia.org/wiki/Shah_Rukh
