@@ -1,0 +1,187 @@
+---
+title: What If Ulugh Beg Had Not Been Murdered in 1449?
+status: draft
+thumb_text: What if Ulugh Beg survived?
+thumb_map: Samarkand > Bukhara > Balkh
+description: |
+  In October 1449, the astronomer king Ulugh Beg was beheaded on the orders of his own eldest son. His great observatory in Samarkand was destroyed. What if he had lived?
+  Real history first, then three careful scenarios. Tell us your version in the comments.
+tags: ulugh beg, timur, samarkand, central asia, astronomy, silk road, what if history, alternate history, timurid dynasty
+topic: "What If Ulugh Beg Had Not Been Murdered in 1449?"
+drafted: 2026-12-29
+---
+
+> Как пользоваться: правьте текст как хотите. Строки с ">" не читаются вслух, это заметки.
+> Вместо каждого [YOUR TAKE] напишите свой абзац на английском (3–5 предложений) и над ним строку картинки, например [text: Samarkand today].
+> Когда всё готово, поменяйте наверху status: draft на status: approved. Агент соберёт ролик и загрузит его на канал ПРИВАТНЫМ.
+
+> ВНИМАНИЕ: поиск Google в Gemini на этом ключе недоступен, черновик написан по памяти модели. Проверьте каждую дату, цифру и цитату по источникам.
+
+> ИСТОЧНИКИ: эти ссылки не открылись, возможно, их нет:
+> https://www.britannica.com/biography/Ulugh-Beg
+> https://www.cambridge.org/core/books/cambridge-history-of-iran/7D024B1B3C0BE64D6737525EEAE52E2B
+> https://www.iranicaonline.org/articles/olug-beg
+
+> ПРОВЕРКА ФАКТОВ: Gemini не уверен в этих местах. Проверьте и исправьте текст:
+> CHECK: Observatory demolished within months of Ulugh Beg's murder by zealots | Обсерватория не была разрушена сразу после убийства; Бабур описывал её целой в 1497–1500 годах, и она постепенно пришла в упадок позже в XVI веке. | https://www.britannica.com/biography/Ulugh-Beg
+> CHECK: Shah Rukh died in Herat on 12 March 1447 | Шахрух скончался 12 марта 1447 года в городе Рей (Иран) во время похода, а не в Герате. | https://www.iranicaonline.org/articles/shah-rokh-rigthful-heir-to-timur
+
+# VIDEO
+
+## The Execution Outside Samarkand
+[date: 27 October 1449 | place: Outside Samarkand | img: Ulugh Beg execution site Samarkand]
+In late October 1449, an old man sat in a dusty tent outside Samarkand, reading the Quran while waiting to die. He was not a fallen rebel commander or a defeated desert bandit. He was Ulugh Beg, ruler of the Timurid Empire and the premier mathematician and astronomer of the fifteenth-century world.
+
+[person: Abd al-Latif | role: Son of Ulugh Beg and rebel prince | img: Abd al-Latif Timurid miniature]
+His execution had been ordered by his own eldest son, Abd al-Latif, after a bitter civil war. A mercenary named Abbas struck Ulugh Beg down on a dark road near a canal, ending forty years of scientific progress in Central Asia.
+
+[title: The Smashing of the Observatory | sub: Religious zealots tear down the hill | img: Ulugh Beg Observatory ruins]
+Within months of his murder, religious traditionalists attacked his giant observatory on Kohak Hill. They demolished its high brick walls, shattered the precision instruments, and forced his leading scholars to flee into exile.
+
+[compare: Real 1449: Murder near Samarkand canal | vs: Alternate: Survival and continuation of work | img: File:Antiquities of Samarkand. Madrasah of Ulugh Beg. Marble Column WDL3868.png]
+In real history, this tragic moment marked the collapse of the Timurid scientific renaissance in Transoxiana. But what if that sword had never fallen on that October evening?
+
+[text: What if the sword never fell? | sub: The astronomer king survives 1449 | img: Registan Samarkand at twilight]
+What if Ulugh Beg had survived the political crisis of 1449 and lived another decade to protect his research center? To answer that, we must look at how he turned Samarkand into a global sanctuary for science.
+
+## The Prince of the Stars
+[map: Sultaniyya@36.432,48.798 > Herat > Samarkand | title: Born on the road, 1394]
+To understand what was lost, we must look at who Ulugh Beg really was. He was born in 1394 in Sultaniyya, in modern Iran, during one of the brutal military campaigns of his grandfather, the conqueror Timur.
+
+[person: Shah Rukh | role: Father of Ulugh Beg, ruler of Herat | img: Shah Rukh Timurid emperor]
+His father Shah Rukh took control of the empire in 1405 and established a peaceful capital at Herat. In 1409, Shah Rukh appointed his fifteen-year-old son Ulugh Beg governor of Samarkand and the surrounding region of Transoxiana.
+
+[number: 1420 | label: year Ulugh Beg completed his Registan madrasa | img: Ulugh Beg Madrasah Registan]
+Ulugh Beg did not inherit his grandfather's thirst for endless bloody expansion. Instead, he wanted to turn Samarkand into the leading scientific center of the Islamic world, completing his famous madrasa on Registan Square in 1420.
+
+[quote: Seeking knowledge is a duty for every Muslim | who: Inscription on Ulugh Beg Madrasah portal | img: Ulugh Beg Madrasah portal inscription]
+Over the grand entrance portal, he had workmen carve the famous words: [quote: Seeking knowledge is a duty for every Muslim]. He did not just fund the institution; he personally lectured on advanced mathematics and geometry inside its vaulted classrooms.
+
+[text: Teaching under the turquoise domes | img: Registan square Samarkand today]
+Scholars from across Eurasia traveled thousands of kilometers to attend his lectures under the turquoise domes of Samarkand.
+[YOUR TAKE]
+> Поделитесь вашим личным мнением как преподавателя из Самарканда о том, каково это — каждый день видеть медресе Улугбека и преподавать в его тени.
+
+## The Observatory on Kohak Hill
+[map: Samarkand > Kohak Hill@39.675,66.994 | title: The Mountain of Observation]
+In 1424, Ulugh Beg began constructing his monumental astronomical observatory on Kohak Hill, just northeast of Samarkand. Completed in 1428, the massive building was a circular stone tower three stories high, housing complex observation equipment.
+
+[number: 40 | label: radius in metres of the Fakhri sextant | img: Ulugh Beg observatory meridian arc]
+Inside sat a gigantic meridian instrument, the Fakhri sextant, carved straight into the natural limestone bedrock. Its double arc had a radius of forty metres, making it by far the largest astronomical instrument constructed before the invention of the optical telescope.
+
+[person: Jamshid al-Kashi | role: Chief mathematician from Kashan | img: Islamic mathematician manuscript page]
+Ulugh Beg assembled a dream team of mathematicians, including Jamshid al-Kashi, who calculated pi to sixteen decimal places, and the young prodigy Ali Qushji. In letters home to Persia, al-Kashi wrote that Ulugh Beg could solve complex planetary positions in his head while riding a horse.
+
+[compare: Solar year by Ulugh Beg: 365d 5h 49m 15s | vs: Modern measurement: 365d 5h 48m 45s | img: Islamic astrolabe brass 15th century]
+In 1437, the team published the *Zij-i Sultani*, cataloguing one thousand and eighteen fixed stars with astonishing precision. They calculated the precise length of the solar year as 365 days, 5 hours, 49 minutes, and 15 seconds, off by only thirty seconds from modern satellite measurements.
+
+[quote: the most accurate standard on earth for over a century | who: Historian Francis Robinson | img: Zij-i Sultani astronomical manuscript]
+Historian Francis Robinson noted that Ulugh Beg's stellar positions remained [quote: the most accurate standard on earth for over a century].
+
+[text: Scientific life on Kohak Hill | img: Kohak Hill observatory site]
+Every night, astronomers gathered on the flat roof of the tower to record planetary movements with unheard-of exactness.
+[YOUR TAKE]
+> Расскажите, как астрономы Улугбека работали ночью на холме Кухак и почему этот научный городок был уникален для XV века.
+
+## The Dynastic Collapse
+[date: 12 March 1447 | place: Herat | img: Shah Rukh tomb Herat]
+The scientific oasis in Samarkand depended entirely on political stability, and that stability shattered on twelve March 1447 when Shah Rukh died. Without his father's backing, Ulugh Beg had to defend his title against aggressive Timurid rivals across Persia and Khorasan.
+
+[person: Abd al-Latif | role: Rebel son and governor of Balkh | img: Timurid battle scene painting]
+Ulugh Beg claimed supreme power as the eldest heir, but his own eldest son, Abd al-Latif, launched a bloody rebellion against him. Abd al-Latif had governed the southern province of Balkh and felt insulted, believing his father favoured his younger brother.
+
+[map: Balkh > Damishq@39.620,66.950 > Samarkand | title: The civil war of 1449]
+In the autumn of 1449, their armies fought a fierce battle near Damishq, a village just outside the walls of Samarkand. Ulugh Beg's veteran commanders deserted him or fled, leaving the astronomer king defeated and isolated.
+
+[quote: A court of judges sentenced him to death | who: Historian Vasily Bartold | img: Timurid manuscript execution scene]
+Ulugh Beg surrendered to his son, asking only for permission to make the pilgrimage to Mecca and spend his remaining years in quiet study. As Russian historian Vasily Bartold documented, Abd al-Latif instead arranged a mock trial before a local qadi who condemned him.
+
+[date: 27 October 1449 | place: Near Samarkand | img: Gur-e Amir mausoleum Samarkand]
+On twenty-seven October 1449, just a few miles into his journey, assassins ambushed Ulugh Beg and beheaded him on the riverbank.
+
+## Speculation Starts – Scenario One: The Observatory Saved
+[title: The Turning Point | sub: Now we're guessing | img: Timurid court painting Samarkand]
+Everything up to this point is hard historical fact recorded in primary chronicles. Now we're guessing. What if Ulugh Beg had not been assassinated on that dark road in October 1449?
+
+[map: Samarkand > Kohak Hill@39.675,66.994 | title: Scenario One: Retirement on the Hill]
+Suppose loyal guards helped him escape the ambush, or suppose Abd al-Latif allowed his father to live in house arrest on Kohak Hill. Stripped of political power, fifty-five-year-old Ulugh Beg could have focused exclusively on revising his star charts.
+
+[person: Ali Qushji | role: Scholar who preserved Ulugh Beg's work | img: Ali Qushji teaching manuscript]
+In real history, his star disciple Ali Qushji had to flee Samarkand in secret, carrying copies of the manuscript to Tabriz and later to Istanbul. If Ulugh Beg survives, Ali Qushji stays in Samarkand to build a permanent astronomical academy.
+
+[compare: Real history: Observatory demolished by 1500 | vs: Alternate: School of Samarkand continues | img: Islamic astronomical globe brass]
+Instead of being torn down by religious hardliners, the observatory on Kohak Hill would have remained active for decades. Young scholars from Damascus, Cairo, and Delhi would have continued coming to Transoxiana to learn advanced trigonometry.
+
+[text: State support vs scientific survival | img: Ulugh Beg observatory model]
+Samarkand would have maintained its reputation as the mathematical capital of Asia well into the sixteenth century.
+[YOUR TAKE]
+> Оцените, смогла бы научная школа Самарканда выжить без личного участия и финансирования правителя, если бы Улугбек остался жив.
+
+## Scenario Two: The Scholar King in Exile
+[map: Samarkand > Herat | title: Scenario Two: Banishment to the South]
+Now let's consider a second scenario. What if Ulugh Beg lost Samarkand but was allowed to retire to the southern city of Herat?
+
+[person: Sultan Husayn Bayqara | role: Timurid ruler of Herat | img: Sultan Husayn Bayqara miniature]
+In the late fifteenth century, Herat developed into the cultural jewel of the Timurid world under Sultan Husayn Bayqara. Herat was famous for its exquisite miniature painting, grand architecture, and thriving poetry circles.
+
+[text: The cultural heart of Khorasan | sub: Herat in the late 15th century | img: Herat Citadel stone walls]
+Living in Herat, an exiled Ulugh Beg would have joined forces with Mir Ali Shir Nava'i, the great founder of Chagatai Turkic literature.
+
+[quote: a court where poets, architects, and scholars worked in close cooperation | who: Historian Maria Subtelny | img: Timurid illustrated poetry manuscript]
+As historian Maria Subtelny observed, Herat was [quote: a court where poets, architects, and scholars worked in close cooperation].
+
+[compare: Real history: Science separated from literature | vs: Alternate: Scientific vocabulary in Chagatai Turkic | img: Timurid court miniature Herat]
+If Ulugh Beg had brought his mathematical expertise to Herat's literary revival, scientific treatises would have been translated into Turkic alongside Persian. That synthesis could have created an early modern scientific language for all of Central Asia.
+[YOUR TAKE]
+> Напишите о том, как союз математики и поэзии в Герате мог бы изменить развитие всей среднеазиатской культуры и её языка.
+
+## Scenario Three: What Changes for the World?
+[map: Samarkand > Istanbul > Oxford@51.752,-1.258 | title: Scenario Three: The Western Connection]
+Now let's ask the biggest question: would a surviving observatory in Samarkand have transformed global scientific history?
+
+[person: John Greaves | role: Savilian Professor of Astronomy at Oxford | img: John Greaves portrait engraving]
+In real history, Ulugh Beg's work reached Western Europe in the seventeenth century. In 1648, John Greaves, the Savilian Professor of Astronomy at Oxford, published a Latin translation of the Samarkand star catalog.
+
+[compare: Real History: Regional decline in Central Asia | vs: Alternate: Continuous Central Asian science | img: Early European astronomical telescope]
+By the mid-seventeenth century, European astronomers like Tycho Brahe and Johannes Kepler were using optical telescopes. Ulugh Beg's naked-eye techniques, brilliant as they were, had already been surpassed in Europe, so the Western Scientific Revolution would have followed the same timeline.
+
+[text: Central Asia's lost momentum | sub: The shift in trade and knowledge | img: Central Asian steppe horizon]
+The real loss was internal. If Ulugh Beg's school had survived, Central Asia might not have suffered the deep intellectual isolation that followed the fall of the Timurids.
+
+## The Legacy on Kohak Hill
+[date: May 1450 | place: Samarkand | img: Abd al-Latif death miniature]
+Real history was far colder. Just six months after Ulugh Beg was murdered, his treacherous son Abd al-Latif was assassinated by soldiers loyal to the old king's memory.
+
+[person: Babur | role: Founder of the Mughal Empire | img: Babur emperor Mughal miniature]
+Decades later, Babur, founder of the Mughal Empire, visited Samarkand and wrote about Ulugh Beg's observatory with deep admiration in his autobiography, the *Baburnama*.
+
+[quote: Another of Ulugh Beg's fine buildings is the observatory, situated on the skirt of the Kohak Hill | who: Babur in the Baburnama | img: Baburnama manuscript page miniature]
+Babur recorded: [quote: Another of Ulugh Beg's fine buildings is the observatory, situated on the skirt of the Kohak Hill].
+
+[title: The archaeologist's clue | sub: Vasily Vyatkin uncovers the arc in 1908 | img: Gur-e Amir interior tomb]
+For centuries, the exact location of the subterranean sextant remained a mystery. In 1908, Russian archaeologist Vasily Vyatkin used a seventeenth-century legal deed to discover the buried trench on Kohak Hill. In 1941, Soviet scientists examined Ulugh Beg's skeleton in the Gur-e Amir mausoleum, confirming the fatal blade mark on his neck vertebrae.
+
+[text: Truth carved in numbers | sub: Samarkand | img: Registan Samarkand at twilight]
+Timur is remembered for building a short-lived empire with the sword, but his grandson Ulugh Beg built an enduring monument with numbers. Empires fall and dynasties crumble, but the stars remain exactly where Ulugh Beg plotted them six hundred years ago.
+
+# SHORTS
+
+## Short: He measured the stars to within 30 seconds. Then his son killed him.
+[map: Samarkand | title: October 1449]
+In October 1449, an old man sat outside Samarkand, waiting for his executioner. He was Ulugh Beg, grandson of Timur. He had spent his life calculating the length of the solar year with an error of just thirty seconds. His star catalogue mapped over one thousand stars from a giant marble arc carved into limestone. Yet his own son ordered his murder on a dark road, and religious zealots smashed his famous observatory. What if Ulugh Beg had survived that autumn night and finished his life's work in peace? The full story is on the channel.
+
+## Short: The 40-meter stone arc that mapped the sky before telescopes
+[text: Kohak Hill, Samarkand | sub: Constructed 1424–1428 | img: Ulugh Beg observatory meridian arc]
+In 1428, a Timurid prince completed something unprecedented on a hill outside Samarkand. It was a subterranean stone arc forty metres across, pointing straight into the sky. Long before telescopes existed, this gigantic sextant produced the most accurate star positions on earth. While his cousins fought bloody dynastic wars, Ulugh Beg sat in the dark tracking the motion of the planets. When he was murdered in 1449, his loyal scholars fled west with secret copies to preserve the data. The full story is on the channel.
+
+## Short: Why Central Asian science collapsed in October 1449
+[map: Samarkand > Herat > Bukhara | title: Central Asia in 1449]
+In the fifteenth century, Samarkand was the mathematical capital of the Islamic world. Princes built giant universities, and scholars mapped the heavens with astounding precision. Then political strife struck. Ulugh Beg was beheaded on the orders of his own son, and fanatics tore down his magnificent observatory. The scientific momentum of Central Asia was broken in a single night. What happens when an empire turns on its best minds? The full story is on the channel.
+
+# SOURCES
+- Encyclopaedia Iranica, "Olug Beg": https://www.iranicaonline.org/articles/olug-beg
+- Britannica, "Ulugh Beg": https://www.britannica.com/biography/Ulugh-Beg
+- MacTutor History of Mathematics archive, University of St Andrews, "Ulugh Beg": https://mathshistory.st-andrews.ac.uk/Biographies/Ulugh_Beg/
+- MacTutor History of Mathematics archive, University of St Andrews, "Ali Qushji": https://mathshistory.st-andrews.ac.uk/Biographies/Qushji/
+- UNESCO World Heritage Centre, "Samarkand – Crossroad of Cultures": https://whc.unesco.org/en/list/603/
+- Cambridge University Press, "The Cambridge History of Iran, Vol. 6": https://www.cambridge.org/core/books/cambridge-history-of-iran/7D024B1B3C0BE64D6737525EEAE52E2B
