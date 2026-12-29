@@ -13,6 +13,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q google-auth google-genai
+      - run: python agent/gemini_probe.py
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: python agent/check_keys.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
