@@ -1,4 +1,5 @@
 """Coordinates for map scenes. A script can also give any place directly: Name@lat,lon"""
+import re
 
 PLACES = {
     # Central Asia
@@ -37,12 +38,30 @@ PLACES = {
 }
 
 
+def split_marks(text):
+    """'Delhi, Old Fort@42.1,68.3, Herat' -> ['Delhi', 'Old Fort@42.1,68.3', 'Herat']:
+    a comma inside coordinates is not a separator."""
+    out = []
+    for part in (text or "").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if out and "@" in out[-1] and "," not in out[-1].split("@", 1)[1] and re.fullmatch(r"-?\d+(\.\d+)?", part):
+            out[-1] += "," + part
+        else:
+            out.append(part)
+    return out
+
+
 def lookup(token):
     """'Otrar' or 'Old Fort@42.1,68.3' -> (name, lat, lon)."""
     token = token.strip()
     if "@" in token:
         name, coords = token.split("@", 1)
-        lat, lon = (float(x) for x in coords.split(","))
+        nums = re.findall(r"-?\d+(?:\.\d+)?", coords)
+        if len(nums) != 2:
+            raise ValueError(f"Неверные координаты в «{token}». Напишите так: Name@широта,долгота")
+        lat, lon = float(nums[0]), float(nums[1])
         return name.strip(), lat, lon
     key = token.lower().replace("’", "'").strip()
     if key not in PLACES:

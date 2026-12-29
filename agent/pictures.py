@@ -159,6 +159,9 @@ def resolve_doc(doc, cache):
     return credits
 
 
+PIN_BUDGET = int(os.environ.get("PIN_BUDGET_SECONDS", "420"))
+
+
 def pin_file(path):
     """In a script draft, turns every  img: <search words>  into  img: File:<exact name>  so the owner sees
     which picture goes where, and the render step needs no search."""
@@ -166,10 +169,14 @@ def pin_file(path):
     text = open(path, encoding="utf-8").read()
     used = set(_re.findall(r"img:\s*(File:[^|\]]+)", text))
 
+    started = time.time()
+
     def repl(m):
         q = m.group(1).strip()
         if q.startswith("File:"):
             return m.group(0)
+        if time.time() - started > PIN_BUDGET:
+            return m.group(0)   # the render step searches for it later
         try:
             cands = [c for c in search(q) if usable(c)]
         except Exception as e:

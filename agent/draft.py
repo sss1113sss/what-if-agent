@@ -10,7 +10,7 @@ import os
 import re
 
 import script_format as SF
-from places import lookup
+from places import lookup, split_marks
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
@@ -165,7 +165,7 @@ def problems(path):
             for sc in ch["scenes"]:
                 v = sc["visual"]
                 if v["kind"] == "map":
-                    for p in re.split(r"[>,]", v["main"] + "," + v.get("mark", "")):
+                    for p in [x for x in v["main"].split(">")] + split_marks(v.get("mark", "")):
                         if p.strip():
                             try:
                                 lookup(p)

@@ -12,7 +12,7 @@ import subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from places import lookup
+from places import lookup, split_marks
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
@@ -297,7 +297,7 @@ def _curve(p0, p1, n=24, bend=0.12):
 
 def scene_map(vis, w, h, dur, seed):
     route = [lookup(x) for x in vis["main"].split(">") if x.strip()]
-    marks = [lookup(x) for x in vis.get("mark", "").split(",") if x.strip()]
+    marks = [lookup(x) for x in split_marks(vis.get("mark", ""))]
     pts = route + marks
     bw, bh = int(w * ZOOM), int(h * ZOOM)
     base, project, scale = map_layer(bw, bh, pts, pad=0.22, side_pad=0.12 if h > w else 0.0)
