@@ -91,25 +91,51 @@ def client():
 
 
 FALLBACK = os.environ.get("GEMINI_FALLBACK", "gemini-3.5-flash-lite")
+SEARCH = {"ok": True}   # Google Search grounding has no free quota on some keys
+
+
+def _quota(e):
+    return "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e)
 
 
 def ask(prompt, search=True):
     import time
     from google.genai import types
-    cfg = types.GenerateContentConfig(temperature=0.6,
-                                      tools=[types.Tool(google_search=types.GoogleSearch())] if search else None)
     gem = client()  # keep a reference, or the client closes before the request
     last = None
     for i, model in enumerate([MODEL, MODEL, FALLBACK, FALLBACK, MODEL]):
+        use_search = search and SEARCH["ok"]
+        cfg = types.GenerateContentConfig(
+            temperature=0.6,
+            tools=[types.Tool(google_search=types.GoogleSearch())] if use_search else None)
         try:
             r = gem.models.generate_content(model=model, contents=prompt, config=cfg)
             if r.text:
                 return r.text
         except Exception as e:
             last = e
-            print("Gemini повтор:", model, repr(e)[:200])
+            print("Gemini повтор:", model, "search" if use_search else "", repr(e)[:160])
+            if use_search and _quota(e):
+                SEARCH["ok"] = False
+                print("Поиск Google в Gemini недоступен на этом ключе, пишу без поиска.")
+                continue
             time.sleep(20 * (i + 1))
     raise RuntimeError(f"Gemini не ответил: {last!r}")
+
+
+def dead_links(text):
+    import urllib.request
+    urls = sorted(set(re.findall(r"https?://[^\s)>\]]+", text.split("# SOURCES", 1)[-1])))
+    bad = []
+    for u in urls:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (WhatIfHistoryAgent link check)"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                if r.status >= 400:
+                    bad.append(u)
+        except Exception:
+            bad.append(u)
+    return bad
 
 
 def strip_fences(text):
@@ -217,6 +243,18 @@ def run(topic=None):
     except Exception as e:
         print("Картинки не подобрались:", repr(e)[:200])
     SF.set_status(path, "draft", {"topic": json.dumps(topic), "drafted": datetime.date.today().isoformat()})
+    body = open(path, encoding="utf-8").read()
+    extra = ""
+    if not SEARCH["ok"]:
+        extra += ("\n> ВНИМАНИЕ: поиск Google в Gemini на этом ключе недоступен, черновик написан по памяти модели. "
+                  "Проверьте каждую дату, цифру и цитату по источникам.\n")
+    bad = dead_links(body)
+    if bad:
+        extra += "\n> ИСТОЧНИКИ: эти ссылки не открылись, возможно, их нет:\n" + "\n".join("> " + u for u in bad) + "\n"
+        print("Не открылись ссылки:", len(bad))
+    if extra:
+        body = body.replace("\n# VIDEO", extra + "\n# VIDEO", 1)
+        open(path, "w", encoding="utf-8").write(body)
     if notes:
         body = open(path, encoding="utf-8").read()
         block = ("\n> ПРОВЕРКА ФАКТОВ: Gemini не уверен в этих местах. Проверьте и исправьте текст:\n"
