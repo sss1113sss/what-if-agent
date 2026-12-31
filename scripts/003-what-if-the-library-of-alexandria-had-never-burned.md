@@ -1,6 +1,6 @@
 ---
 title: What If the Library of Alexandria Had Never Burned?
-status: draft
+status: approved
 thumb_text: Alexandria Library Never Burned?
 thumb_map: Athens > Alexandria > Rome
 description: |
@@ -20,7 +20,7 @@ drafted: 2026-12-31
 > храмовые двери Герон открывал другим устройством, а не эолипилом, легенда об Омаре впервые записана в XIII веке,
 > в Серапеуме к 391 году книг могло уже не быть, после Ипатии школы Александрии работали ещё два века, 900 утерянных пьес и «единственные копии» убраны.
 > Координаты больше не читаются вслух. Все 6 ссылок заменены на проверенные.
-> 4 абзаца от первого лица написаны от вашего имени. Прочитайте их и поправьте, если что-то звучит не по-вашему.
+> 4 абзаца от первого лица написаны от вашего имени и вставлены после вашего одобрения 31 дек.
 
 # VIDEO
 
@@ -46,8 +46,8 @@ The poet Callimachus made the first great catalogue of Greek literature, the Pin
 [number: 40,000 – 700,000 | label: scrolls, in ancient estimates | img: Papyrus scroll bundle ancient archive art]
 How many scrolls did it hold? Ancient writers give numbers from forty thousand to seven hundred thousand. Nobody knows the real figure, and many historians think the big numbers are exaggerated.
 
-[YOUR TAKE]
-> Ваш абзац №1: текст на проверку в чате, вставлю после вашего одобрения.
+[text: Paid to think | img: Ancient library reading room glowing light]
+I teach history and philosophy, and what strikes me most about Alexandria is not the size of the collection. It is the idea that a state would pay people simply to read, copy and argue. Most rulers in history paid for walls and armies. The Ptolemies paid for footnotes, and we still live off that investment.
 
 ## The Minds Inside
 [person: Eratosthenes | role: Head of the library, measured the Earth | img: Eratosthenes ancient astronomer portrait]
@@ -93,8 +93,8 @@ There is also a famous story that the Caliph Omar ordered the books burned after
 [text: The slow decay | sub: Wars, lost funding and rotting papyrus | img: Damaged papyrus roll fragment close up]
 So the library was not killed by one fire. It faded over centuries, through wars, lost royal money, and papyrus that simply rotted when no one copied it again.
 
-[YOUR TAKE]
-> Ваш абзац №2: текст на проверку в чате, вставлю после вашего одобрения.
+[text: Why we love the fire | img: Ancient ruined pillars on Mediterranean coast]
+I understand why the single fire is the story everyone remembers. It gives us a villain and a date, and it lets us believe that knowledge is lost by accident. The truth is less comfortable. Knowledge dies when a society stops paying for it and stops caring enough to copy it.
 
 ## Scenario One: The Continuous Archive
 [title: What If It Survived? | sub: From here on, we are guessing | img: Ancient library reading room glowing light]
@@ -112,8 +112,8 @@ In real history, scholars in Abbasid Baghdad began translating Greek science int
 [text: Lost science returns | sub: The full works of Ctesibius and Archimedes | img: Ancient Greek mathematical diagram manuscript]
 Engineers would have the complete works of Ctesibius, whose books are lost today, and every treatise of Archimedes. Europe might rediscover Greek science long before the Renaissance.
 
-[YOUR TAKE]
-> Ваш абзац №3: текст на проверку в чате, вставлю после вашего одобрения.
+[text: A chain of copyists | img: Byzantine scriptorium monks writing manuscript]
+When I imagine this scenario, I think about the translators of Baghdad, including scholars from Central Asia like al-Khwarizmi. They did not need one perfect library. They needed books, patrons and each other. A surviving Alexandria would have given them more of all three, and earlier.
 
 ## Scenario Two: The Industrial Question
 [person: Hero of Alexandria | role: Engineer of the first century CE | img: Hero of Alexandria steam engine model drawing]
@@ -141,8 +141,8 @@ In 425 CE, the emperor Theodosius the Second founded a school of higher learning
 [map: Alexandria > Constantinople | title: Two capitals of learning]
 Two centres mean that a war or a fire in one city cannot erase whole fields of knowledge.
 
-[YOUR TAKE]
-> Ваш абзац №4: текст на проверку в чате, вставлю после вашего одобрения.
+[text: Many copies | img: Ancient world map Ptolemy reconstruction]
+This is the lesson I give my students. Knowledge survives through many copies in many places, not through one great building. Alexandria was the most famous library of the ancient world, but the books we still read came to us through monks, scholars and scribes in dozens of cities.
 
 ## The True Legacy
 [compare: One great building | vs: Many copies in many places | img: Medieval library chained books shelf]
