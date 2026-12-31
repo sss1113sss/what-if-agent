@@ -1,6 +1,6 @@
 ---
 title: What If the Library of Alexandria Had Never Burned?
-status: approved
+status: uploaded
 thumb_text: Alexandria Library Never Burned?
 thumb_map: Athens > Alexandria > Rome
 description: |
@@ -9,6 +9,7 @@ description: |
 tags: library of alexandria, ancient history, ptolemaic egypt, hypatia, history of science, alternate history, ancient philosophy, classical antiquity, roman empire, history video
 topic: "What If the Library of Alexandria Had Never Burned?"
 drafted: 2026-12-31
+video: https://youtu.be/Jr0RstKpf3Y
 ---
 
 > Как пользоваться: правьте текст как хотите. Строки с ">" не читаются вслух, это заметки.
