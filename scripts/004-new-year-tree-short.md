@@ -26,13 +26,13 @@ Then, on the twenty-eighth of December 1935, the newspaper Pravda printed a lett
 [text: The New Year tree | sub: A red star on top | img: Soviet New Year tree 1930s]
 The star of Bethlehem became a red star, and the presents now came on New Year's Eve, from Ded Moroz.
 
-[number: 1947 | label: the first of January became a day off again | img: Soviet New Year postcard]
+[number: 1947 | label: the first of January became a day off again | img: Kremlin New Year tree]
 In 1947, the first of January became a day off again.
 
-[map: Moscow > Tashkent | title: From Moscow to Tashkent]
+[text: Qor Bobo | sub: Ded Moroz in Uzbekistan | img: Ded Moroz Snegurochka]
 That is why, from Moscow to Tashkent, the big night is New Year's Eve, and in Uzbekistan Ded Moroz is called Qor Bobo.
 
-[text: What if? | sub: No letter, no tree]
+[text: What if? | sub: No letter, no tree | img: New Year tree Soviet Union]
 So what if that letter had never been printed? Would New Year's Eve still be the biggest night of the year? Tell us in the comments.
 
 # SOURCES
