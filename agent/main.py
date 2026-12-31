@@ -104,6 +104,17 @@ def render(args):
             import pictures
             doc["credits"] = pictures.resolve_doc(doc, os.path.join(OUT, "_pictures"))
             print(f"Картинок найдено: {len(doc['credits'])}")
+            asked = [sc for ch in doc["video"] for sc in ch["scenes"] if sc["visual"].get("img")]
+            got = [sc for sc in asked if sc["visual"].get("img_path")]
+            share = len(got) / len(asked) if asked else 1.0
+            print(f"Сцен с картинкой: {len(got)} из {len(asked)}")
+            if share < MIN_PICTURE_SHARE and not args.dry_run:
+                # Do not spend YouTube's daily upload limit on a version the owner would not want.
+                problem = (f"Картинки нашлись только для {len(got)} сцен из {len(asked)}. "
+                           "Ролик не загружен. Поставьте в строки img: точные имена файлов File:... и снова status: approved.")
+                print(problem)
+                SF.set_status(path, "needs_fix", {"problem": json.dumps(problem, ensure_ascii=False)})
+                continue
         shorts_only = bool(doc["meta"].get("shorts_only"))   # a standalone Short (manual run, e.g. a holiday)
         if shorts_only:
             long_path, marks, seconds, thumb = None, None, 0, None
@@ -127,24 +138,44 @@ def render(args):
             print("Готово, на YouTube ничего не загружено:", work)
             st["videos"].setdefault(name, {}).update(rec, last_test=True)
             continue
-        if shorts_only:
-            vid, url = None, None
-            rec.update(short_ids=[])
-        else:
-            vid = U.upload(long_path, doc["meta"]["title"], description(doc, marks), tags(doc))
-            U.set_thumbnail(vid, thumb)
-            url = f"https://youtu.be/{vid}"
-            rec.update(long_id=vid, short_ids=[])
-            print("Длинное видео загружено ПРИВАТНЫМ:", url)
-        for s in shorts:
-            title = s["title"] if "#shorts" in s["title"].lower() else f"{s['title']} #shorts"
-            sid = U.upload(s["path"], title, description(doc, None, long_url=url), tags(doc))
-            rec["short_ids"].append(sid)
-            print("Short загружен ПРИВАТНЫМ:", f"https://youtube.com/shorts/{sid}")
+        url = None
+        rec.setdefault("short_ids", [])
+        try:
+            if shorts_only:
+                vid, url = None, None
+                rec.update(short_ids=[])
+            else:
+                vid = U.upload(long_path, doc["meta"]["title"], description(doc, marks), tags(doc))
+                U.set_thumbnail(vid, thumb)
+                url = f"https://youtu.be/{vid}"
+                rec.update(long_id=vid, short_ids=[])
+                print("Длинное видео загружено ПРИВАТНЫМ:", url)
+            for s in shorts:
+                title = s["title"] if "#shorts" in s["title"].lower() else f"{s['title']} #shorts"
+                sid = U.upload(s["path"], title, description(doc, None, long_url=url), tags(doc))
+                rec["short_ids"].append(sid)
+                print("Short загружен ПРИВАТНЫМ:", f"https://youtube.com/shorts/{sid}")
+        except Exception as e:
+            if "uploadLimitExceeded" not in str(e):
+                raise
+            print("YouTube не принял загрузку: дневной лимит загрузок канала исчерпан. Попробуйте через сутки.")
+            if not url and not rec.get("short_ids"):
+                continue   # nothing went up: status stays approved, the next run uploads it
+            st["videos"][name] = rec
+            missing = len(shorts) - len(rec["short_ids"])
+            extra = {"problem": json.dumps(
+                f"Не загрузились {missing} Shorts из-за дневного лимита YouTube", ensure_ascii=False)}
+            if url:
+                extra["video"] = url
+            SF.set_status(path, "uploaded", extra)
+            continue
         st["videos"][name] = rec
         SF.set_status(path, "uploaded", {"video": url} if url else None)
     save_state(st)
     return 0
+
+
+MIN_PICTURE_SHARE = float(os.environ.get("MIN_PICTURE_SHARE", "0.8"))
 
 
 def main():
