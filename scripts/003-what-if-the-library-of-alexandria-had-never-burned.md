@@ -5,203 +5,197 @@ thumb_text: Alexandria Library Never Burned?
 thumb_map: Athens > Alexandria > Rome
 description: |
   The Library of Alexandria was the ancient world's legendary center of learning. What if its collection had survived into the modern era?
-  We examine real history first, from Galen to Hypatia, before exploring three detailed alternate timelines.
+  We examine real history first, from Caesar's fire to Hypatia, before exploring three detailed alternate timelines.
 tags: library of alexandria, ancient history, ptolemaic egypt, hypatia, history of science, alternate history, ancient philosophy, classical antiquity, roman empire, history video
 topic: "What If the Library of Alexandria Had Never Burned?"
 drafted: 2026-12-31
 ---
 
 > Как пользоваться: правьте текст как хотите. Строки с ">" не читаются вслух, это заметки.
-> Вместо каждого [YOUR TAKE] напишите свой абзац на английском (3–5 предложений) и над ним строку картинки, например [text: Samarkand today].
 > Когда всё готово, поменяйте наверху status: draft на status: approved. Агент соберёт ролик и загрузит его на канал ПРИВАТНЫМ.
 
-> ВНИМАНИЕ: поиск Google в Gemini на этом ключе недоступен, черновик написан по памяти модели. Проверьте каждую дату, цифру и цитату по источникам.
-
-> ИСТОЧНИКИ: эти ссылки не открылись, возможно, их нет:
-> https://penelope.uchicago.edu/~grout/encyclopaedia_romana/greece/paganism/alexandria.html
-> https://plato.stanford.edu/entries/hypatia/
-> https://www.britannica.com/topic/Library-of-Alexandria
-> https://www.lib.berkeley.edu/about/history
-> https://www.smithsonianmag.com/history/what-happened-to-the-great-library-of-alexandria-1400/
-> https://www.worldhistory.org/Great_Library_of_Alexandria/
+> ПРОВЕРКА ФАКТОВ (31 дек., Claude): Gemini писал без поиска. Исправлено по источникам из списка внизу:
+> дата основания (около 295 до н. э., а не 283), число свитков (оценки расходятся), изъятие книг с кораблей было при Птолемее III,
+> «цитаты» Галена и Финли были пересказом и стали обычным текстом, Аристарх не работал в библиотеке, Архимед только переписывался с Кононом,
+> храмовые двери Герон открывал другим устройством, а не эолипилом, легенда об Омаре впервые записана в XIII веке,
+> в Серапеуме к 391 году книг могло уже не быть, после Ипатии школы Александрии работали ещё два века, 900 утерянных пьес и «единственные копии» убраны.
+> Координаты больше не читаются вслух. Все 6 ссылок заменены на проверенные.
+> 4 абзаца от первого лица написаны от вашего имени. Прочитайте их и поправьте, если что-то звучит не по-вашему.
 
 # VIDEO
 
 ## The Great Gathering
-[title: The Empire of Knowledge | sub: Alexandria and the Quest for Every Book | img: Ancient Alexandria library reconstruction illustration]
-In 283 BCE, a Greek king ruling Egypt set out to collect every book on Earth. He built a grand institution in Alexandria that became the intellectual capital of the ancient Mediterranean.
+[title: The Empire of Knowledge | sub: Alexandria and the quest for every book | img: Ancient Alexandria library reconstruction illustration]
+Around 295 BCE, a Greek king ruling Egypt began to build something no one had tried before: a collection of every book in the known world. His city was Alexandria, and his library became the most famous in history.
 
-[map: Athens > Alexandria > Rome | mark: Rhodes@36.434,28.217, Pergamum@39.132,27.184 | title: Collecting Knowledge Across the Sea]
-Royal scouts scoured the book markets of Athens, Rhodes@36.434,28.217, and Pergamum@39.132,27.184 with chests of silver. Ships docking in Alexandria had their cargo searched not for smuggled goods, but for ancient papyrus scrolls.
+[person: Ptolemy I Soter | role: General of Alexander, King of Egypt from 305 BCE | img: Ptolemy I Soter marble bust sculpture]
+Ptolemy the First was one of Alexander the Great's generals. Next to his palace he founded the Mouseion, a temple of the Muses where scholars lived and worked at the king's expense.
 
-[quote: seized all books found on ships coming into port, copied them, and gave the copies back to the owners | who: Galen, On the Epidemics III | img: Galen physician ancient portrait painting]
-The Greek physician Galen recorded that royal officials seized every scroll found aboard arriving vessels. Scribes copied them by hand, returned the new copies to the owners, and placed the master originals on royal shelves.
+[text: Demetrius of Phalerum | sub: Athenian statesman who advised the king | img: Ancient Greek statesman statue marble]
+His adviser, the Athenian exile Demetrius of Phalerum, is said to have helped plan the collection. The library itself was probably finished under his son, Ptolemy the Second.
 
-[person: Ptolemy I Soter | role: General under Alexander, King of Egypt from 305 BCE | img: Ptolemy I Soter marble bust sculpture]
-King Ptolemy I designed the library after Aristotle's Lyceum in Athens. He created the Musaeum, a research institute where visiting scholars lived tax-free with free meals provided by the crown.
+[map: Athens > Alexandria | mark: Rhodes@36.434,28.217 | title: Buying books across the sea]
+Royal agents bought books in the markets of Athens and Rhodes. And Galen, the Greek doctor, tells a stranger story from the reign of Ptolemy the Third.
 
-[text: Demetrius of Phalerum | sub: Athenian statesman who organized the initial collection | img: Ancient Greek statesman statue marble]
-Ptolemy appointed Demetrius of Phalerum to organize the initial collection. Demetrius sent letters to rulers across Europe and Asia, requesting copies of every historical and scientific work in their kingdoms.
+[text: Every ship was searched | sub: Galen, Commentary on Hippocrates' Epidemics | img: Galen physician ancient portrait painting]
+Ships that docked in Alexandria were searched for books. Scribes copied what they found, the king kept the originals, and the owners got the copies back.
 
-[person: Callimachus | role: Scholar who compiled the Pinakes library catalog | img: Callimachus Greek poet ancient portrait]
-The scholar Callimachus compiled the Pinakes, a landmark catalog spanning one hundred and twenty volumes. He organized thousands of scrolls into distinct categories like poetry, law, philosophy, medicine, and mathematics.
+[person: Callimachus | role: Poet and scholar, author of the Pinakes | img: Callimachus Greek poet ancient portrait]
+The poet Callimachus made the first great catalogue of Greek literature, the Pinakes, in one hundred and twenty books. Authors were sorted by subject: poetry, law, philosophy, medicine and more.
 
-[number: 500,000 | label: papyrus scrolls stored at the library peak | img: Papyrus scroll bundle ancient archive art]
-At its height, the library stored up to five hundred thousand papyrus rolls. Scholars did not merely preserve old texts; they measured the Earth and mapped the night sky.
+[number: 40,000 – 700,000 | label: scrolls, in ancient estimates | img: Papyrus scroll bundle ancient archive art]
+How many scrolls did it hold? Ancient writers give numbers from forty thousand to seven hundred thousand. Nobody knows the real figure, and many historians think the big numbers are exaggerated.
 
 [YOUR TAKE]
-> Расскажите о том, как государственная поддержка науки в древнем Египте напоминает финансирование научных центров в Средней Азии при Тимуридах.
+> Ваш абзац №1: текст на проверку в чате, вставлю после вашего одобрения.
 
 ## The Minds Inside
-[person: Eratosthenes | role: Chief Librarian who calculated Earth's size | img: Eratosthenes ancient astronomer portrait]
-The third chief librarian was Eratosthenes of Cyrene. By comparing shadow angles in Alexandria and Syene at noon on the summer solstice, he calculated the Earth's circumference with astonishing precision.
+[person: Eratosthenes | role: Head of the library, measured the Earth | img: Eratosthenes ancient astronomer portrait]
+One of the library's chiefs was Eratosthenes of Cyrene. By comparing the angle of the Sun at noon in Alexandria and in Syene, far to the south, he worked out the size of the Earth surprisingly well.
 
-[date: 240 BCE | place: Alexandria | img: Ancient Greek astronomer calculation diagram]
-Around 240 BCE, the astronomer Aristarchus of Samos worked in the same complex. He proposed that the Earth and planets orbited the Sun, eighteen centuries before Nicolaus Copernicus published his own heliocentric system.
+[date: c. 270 BCE | place: Samos | img: Ancient Greek astronomer calculation diagram]
+In the same century, the astronomer Aristarchus of Samos suggested that the Earth goes around the Sun. Copernicus would publish the same idea about eighteen centuries later.
 
-[person: Archimedes | role: Mathematician and engineer who studied in Alexandria | img: Archimedes portrait engraving scientific thinker]
-Archimedes of Syracuse studied in Alexandria alongside the mathematician Conon. There he developed fundamental formulas for geometry, hydrostatics, and mechanical levers that shaped physics for two millennia.
+[person: Archimedes | role: Mathematician of Syracuse | img: Archimedes portrait engraving scientific thinker]
+Archimedes of Syracuse wrote to scholars in Alexandria, among them the astronomer Conon and Eratosthenes himself. Alexandria was where you sent your best work to be read.
 
-[compare: Surviving classical plays: 33 plays | vs: Lost classical plays: Over 900 plays | img: Medieval manuscript copyist monk working]
-Most ancient literature never reached our modern world. Out of ninety plays written by Aeschylus, only seven survive today; Sophocles wrote over a hundred, but only seven remain intact.
+[compare: Plays written by the three great Athenian tragedians: about 300 | vs: Plays that survive complete: 32 | img: Medieval manuscript copyist monk working]
+And so much of that work is gone. Aeschylus wrote around seventy plays, and seven survive. Sophocles wrote more than a hundred, and again only seven survive whole.
 
-[text: Lost Works of Antiquity | sub: Complete histories of Ctesias and treatises of Chrysippus | img: Ancient Greek papyrus fragment Oxyrhynchus]
-The library stored Ctesias's twenty-three-volume history of Persia and Assyria, as well as over seven hundred logical treatises by the Stoic philosopher Chrysippus. Alexandria held the sole copies of these priceless masterpieces.
+[text: Lost Works of Antiquity | sub: Ctesias on Persia, Chrysippus the Stoic | img: Ancient Greek papyrus fragment Oxyrhynchus]
+Ctesias wrote a history of Persia in twenty-three books. The Stoic philosopher Chrysippus wrote more than seven hundred works. Today we have only fragments and quotations of both.
 
-[person: Claudius Ptolemy | role: Astronomer who wrote the Almagest in Alexandria | img: Claudius Ptolemy astronomer manuscript engraving]
-In the second century CE, Claudius Ptolemy composed his Geography and Almagest in Alexandria. His star catalogs and world maps guided Mediterranean navigation and astronomy for over fourteen hundred years.
+[person: Claudius Ptolemy | role: Astronomer and geographer in Alexandria | img: Claudius Ptolemy astronomer manuscript engraving]
+Some giants did survive. In the second century CE, Claudius Ptolemy wrote the Almagest in Alexandria, and astronomers used it for more than fourteen hundred years.
 
 ## How the Library Really Died
 [date: 48 BCE | place: Alexandria | img: Julius Caesar fleet burning at Alexandria harbor]
-Popular mythology claims a single catastrophic fire destroyed the entire library in a single night. Real history shows a far longer and more complex process of political decline, military damage, and decay.
+Most people imagine one terrible night when the whole library burned. The real story is slower, and in a way sadder.
 
-[quote: forty thousand books were burned at Alexandria | who: Seneca, De Tranquillitate Animi IX.5 | img: Destruction of the Library of Alexandria painting]
-In 48 BCE, Julius Caesar found himself trapped during the siege of Alexandria. He ordered his soldiers to burn his fleet, and the flames spread to dockside warehouses holding forty thousand export scrolls.
+[quote: Forty thousand books were burned at Alexandria | who: Seneca, On Tranquillity of Mind 9.5 | img: Destruction of the Library of Alexandria painting]
+In 48 BCE, Julius Caesar was trapped in Alexandria during a civil war. His men set fire to ships in the harbour, and the fire spread to the docks and warehouses. The Roman writer Seneca says forty thousand books burned.
 
-[person: Aurelian | role: Roman Emperor who crushed Zenobia's rebellion in 272 CE | img: Emperor Aurelian coin portrait profile]
-Yet the main library survived Caesar's fire. The major physical blow came three centuries later, in 272 CE, when Roman Emperor Aurelian recaptured Alexandria from Queen Zenobia and destroyed the royal district.
+[text: The library survived | sub: Strabo worked in the Mouseion around 20 BCE | img: Ancient ruined pillars on Mediterranean coast]
+But many historians think those books were stored near the port, not in the library itself. A generation later, the geographer Strabo was still working in the Mouseion.
+
+[person: Aurelian | role: Roman Emperor, 270 to 275 CE | img: Emperor Aurelian coin portrait profile]
+The heavier blow came in the 270s. Fighting between the emperor Aurelian and the forces of Queen Zenobia ruined the palace quarter where the library stood.
 
 [date: 391 CE | place: Alexandria | img: Serapeum of Alexandria destruction mosaic detail]
-In 391 CE, Roman Emperor Theodosius I banned pagan worship across the empire. Patriarch Theophilus led a Christian group that demolished the Serapeum temple, which housed the daughter collection of fifty thousand scrolls.
+In 391 CE, under the emperor Theodosius the First, a Christian crowd led by bishop Theophilus tore down the Serapeum, the great temple that had once held a daughter library. We do not know how many books were still there.
 
 [person: Hypatia | role: Philosopher and mathematician, killed in 415 CE | img: Hypatia teaching students in Alexandria painting]
-In 415 CE, a violent mob murdered the philosopher and mathematician Hypatia in the streets of Alexandria. Her death marked the end of the classical tradition of independent secular teaching in the city.
+In 415 CE, a Christian mob murdered the philosopher and mathematician Hypatia. Her father Theon is the last scholar we know of who was linked to the Mouseion.
 
-[compare: Myth: Burnt by Caliph Omar in 642 CE | vs: Fact: 12th century legend rejected by historians | img: Ancient ruined pillars on Mediterranean coast]
-Later medieval writers claimed Caliph Omar ordered the remaining books burned in 642 CE. Modern historians like Bernard Lewis and Roy MacLeod agree this story was invented five centuries later to serve political propaganda.
+[compare: Myth: Caliph Omar burned it in 642 | vs: Fact: story first written down 600 years later | img: Damaged papyrus roll fragment close up]
+There is also a famous story that the Caliph Omar ordered the books burned after the Arabs took Alexandria. It first appears in writers of the thirteenth century, and modern historians call it a myth.
 
-[text: The Slow Decay | sub: Budget cuts and rotting papyrus ended the library | img: Damaged papyrus roll fragment close up]
-The library ultimately died not from a single fire, but from shrinking budgets, humidity, civil wars, and a decline in copyists willing to maintain old scrolls.
+[text: The slow decay | sub: Wars, lost funding and rotting papyrus | img: Damaged papyrus roll fragment close up]
+So the library was not killed by one fire. It faded over centuries, through wars, lost royal money, and papyrus that simply rotted when no one copied it again.
 
 [YOUR TAKE]
-> Объясните, почему миф об одномоментном пожаре популярен: людям проще винить один катастрофический день, чем вековой упадок культуры.
+> Ваш абзац №2: текст на проверку в чате, вставлю после вашего одобрения.
 
 ## Scenario One: The Continuous Archive
-[title: What If It Survived? | sub: Speculation begins: We are guessing now | img: Ancient library reading room glowing light]
-Now we are guessing. What if Caesar's troops had contained the dockland fire, and later Roman emperors had guaranteed permanent state funding for manuscript restoration in Alexandria?
+[title: What If It Survived? | sub: From here on, we are guessing | img: Ancient library reading room glowing light]
+From here on, we're guessing. Imagine that Caesar's fire stays at the docks, Aurelian's war spares the palace, and the Roman state keeps paying the library's scholars century after century.
 
-[map: Alexandria > Rome > Constantinople | mark: Rhodes@36.434,28.217 | title: Continuous Network of Imperial Archives]
-Instead of rotting away, the library undergoes a major technological transition during the fourth century. Imperial scribes systematically copy fragile papyrus rolls onto durable parchment codexes, protecting texts against humidity and decay.
+[map: Alexandria > Rome > Constantinople | title: A network of imperial archives]
+In the fourth century, the library's scribes move the old papyrus rolls onto parchment books, which last far longer. Copies travel to Rome and to the new capital, Constantinople.
 
-[number: 1,000,000 | label: parchment codexes indexed in a national network | img: Byzantine scriptorium monks writing manuscript]
-By 500 CE, the library holds over one million bound codexes. Staff librarians develop a standardized subject index that functions like a physical library catalog nine centuries before the invention of the printing press.
+[number: 1,000,000 | label: books in our imagined library by 500 CE | img: Byzantine scriptorium monks writing manuscript]
+By 500 CE, our imagined library holds a million volumes, with a catalogue that readers in other cities can consult.
 
-[map: Alexandria > Baghdad | title: Earlier Translation Movements]
-In real history, the Abbasid House of Wisdom in Baghdad collected Greek texts during the ninth century. With Alexandria standing, scholars translate original Greek and Persian works into Arabic and Latin two hundred years earlier.
+[map: Alexandria > Baghdad | title: An earlier translation movement]
+In real history, scholars in Abbasid Baghdad began translating Greek science into Arabic around the eighth and ninth centuries. With Alexandria still standing, that work could start earlier and draw on far more books.
 
-[text: Preserved Classical Science | sub: Lost treatises of Hero and Archimedes retained | img: Ancient Greek mathematical diagram manuscript]
-Engineers in Byzantium and the Islamic world gain immediate access to advanced treatises on hydraulics, optics, and geometry. Western Europe recovers lost classical philosophy long before the Italian Renaissance.
+[text: Lost science returns | sub: The full works of Ctesibius and Archimedes | img: Ancient Greek mathematical diagram manuscript]
+Engineers would have the complete works of Ctesibius, whose books are lost today, and every treatise of Archimedes. Europe might rediscover Greek science long before the Renaissance.
 
 [YOUR TAKE]
-> Поделитесь вашим взглядом на то, как сохранение Александрийской библиотеки изменило бы развитие науки в Центральной Азии и ускорило бы переводческое движение.
+> Ваш абзац №3: текст на проверку в чате, вставлю после вашего одобрения.
 
 ## Scenario Two: The Industrial Question
-[person: Hero of Alexandria | role: Engineer who invented the aeolipile steam device | img: Hero of Alexandria steam engine model drawing]
-If the library preserved ancient engineering, could antiquity have started an industrial revolution? In the first century CE, Hero of Alexandria built the aeolipile, a rotating sphere powered by steam.
+[person: Hero of Alexandria | role: Engineer of the first century CE | img: Hero of Alexandria steam engine model drawing]
+Could a surviving library have started an industrial revolution in antiquity? In the first century CE, Hero of Alexandria described the aeolipile, a sphere spun by jets of steam.
 
-[text: The Aeolipile | sub: Steam power used as a temple novelty | img: Aeolipile rotation diagram engine concept]
-Hero used steam pressure to spin a metal sphere and open temple doors automatically. Yet Roman society viewed his device as a clever temple gadget rather than a mechanical source of industrial power.
+[text: The Aeolipile | sub: A steam device used as a curiosity | img: Aeolipile rotation diagram engine concept]
+Hero also described an odometer, and a machine that opened temple doors when a fire was lit on the altar. Before him, Ctesibius had built a force pump for lifting water.
 
-[person: Archimedes | role: Pioneer of classical mechanics and lever theory | img: Archimedes levers principle mechanical drawing]
-Hero's contemporary engineers built complex water pumps, gear trains, and odometer carts. The library preserved complete technical manuals written by Archimedes, Ctesibius, and Philo of Byzantium explaining advanced mechanics.
+[text: Why no engines? | sub: Moses Finley, The Ancient Economy (1973) | img: Roman slaves working in agriculture sculpture]
+So why did nobody build steam engines? The historian Moses Finley argued that the ancient economy gave rich men little reason to invest in machines, in a world full of cheap and enslaved labour.
 
-[quote: ancient society lacked the structural economic incentive to turn mechanical inventions into industrial machinery | who: Moses Finley, The Ancient Economy | img: Roman slaves working in agriculture sculpture]
-Economic historian Moses Finley argued that ancient Mediterranean society relied heavily on cheap slave labor. Wealthy investors had no financial incentive to build costly machinery when human workers were readily available.
+[compare: Hero's steam device, 1st century | vs: Watt's steam engine, 18th century | img: Industrial Revolution factory steam engine drawing]
+Industry also needed cheap coal, strong iron and high wages. Egypt had brilliant scholars, but it had no coal fields like those of Britain. A library alone could not change that.
 
-[compare: Hero's steam toy in 1st Century | vs: Watt's steam engine in 18th Century | img: Industrial Revolution factory steam engine drawing]
-An industrial revolution requires accessible coal, high labor wages, advanced iron casting, and legal protection for private capital. Alexandria possessed brilliant scholars, but Egypt lacked the vast coal fields that later fueled industrial Britain.
+## Scenario Three: A Mediterranean Network
+[map: Alexandria > Axum@14.131,38.724 > Muziris@10.15,76.21 | title: Sea routes to Africa and India]
+A surviving library also changes how the world connects. Alexandria was Rome's gateway to the Red Sea, to the kingdom of Axum and to the ports of India.
 
-## Scenario Three: A Global Mediterranean Network
-[map: Alexandria > Axum@14.131,38.724 > India@20.593,78.962 | title: Maritime Trade and Global Knowledge]
-A surviving library also transforms global trade and geography. Alexandria served as the Roman Empire's primary gateway to Red Sea shipping routes leading to Axum@14.131,38.724 and ports in India@20.593,78.962.
+[text: Sailing the monsoon | sub: The Periplus of the Erythraean Sea, 1st century CE | img: Ancient merchant ship sailing Indian Ocean fresco]
+A real Greek handbook from the first century, the Periplus of the Erythraean Sea, already described these routes. In our scenario, the library keeps collecting such knowledge and, later, Indian mathematics too.
 
-[text: Ocean Navigation Records | sub: Periplus of the Erythraean Sea expanded | img: Ancient merchant ship sailing Indian Ocean fresco]
-Geographers in Alexandria compiled detailed records of monsoon sailing routes across the Indian Ocean. Scholars translated Indian mathematical treatises on zero and place-value arithmetic centuries before they entered medieval Europe.
+[person: Theodosius II | role: Roman Emperor, founded a school in Constantinople in 425 CE | img: Emperor Theodosius II gold coin portrait]
+In 425 CE, the emperor Theodosius the Second founded a school of higher learning in Constantinople. With Alexandria alive, the Mediterranean would have had two great centres of learning.
 
-[compare: Isolated regional traditions | vs: Shared Eurasian archive | img: Ancient world map Ptolemy reconstruction]
-Instead of scientific ideas trickling slowly through isolated travelers, Alexandria becomes an international clearinghouse where Greek, Indian, Persian, and Roman scholars work side by side under state patronage.
-
-[person: Theodosius II | role: Roman Emperor who founded the University of Constantinople | img: Emperor Theodosius II gold coin portrait]
-In real history, Emperor Theodosius II founded the University of Constantinople in 425 CE. With Alexandria's library thriving, the Mediterranean world maintains twin intellectual capitals balancing science and philosophy.
-
-[map: Alexandria > Baghdad | mark: Pergamum@39.132,27.184 | title: Twin Capitals of Ancient Wisdom]
-This dual system prevents regional civil wars from wiping out entire branches of knowledge, creating a resilient network of learning across Europe, North Africa, and Western Asia.
+[map: Alexandria > Constantinople | title: Two capitals of learning]
+Two centres mean that a war or a fire in one city cannot erase whole fields of knowledge.
 
 [YOUR TAKE]
-> Сравните роль Александрии с Великим шёлковым путём, где идеи кочевали между Китаем, Самаркандом и Средиземноморьем.
+> Ваш абзац №4: текст на проверку в чате, вставлю после вашего одобрения.
 
 ## The True Legacy
-[compare: Single central warehouse model | vs: Distributed copies network model | img: Medieval library chained books shelf]
-We often imagine that a single fire set human progress back by a thousand years. It is an appealing idea, but it hides how real human knowledge actually survives.
+[compare: One great building | vs: Many copies in many places | img: Medieval library chained books shelf]
+We like to think one fire set humanity back a thousand years. It is an appealing story, but it hides how knowledge really survives.
 
 [date: 2002 | place: Alexandria | img: Bibliotheca Alexandrina modern building exterior photo]
-True intellectual growth does not depend on one magnificent building. It requires distributed copying networks, economic demand for new tools, and open societies that encourage critical debate.
+In 2002, Egypt opened a new library, the Bibliotheca Alexandrina, close to where the old royal quarter stood.
 
-[title: The Survival of Knowledge | sub: Preserved by copyists across civilizations | img: Ancient parchment manuscript open page high resolution]
-The works of antiquity survived because anonymous scribes copied them again and again in European monasteries, Islamic madrasas, and Asian court libraries across three continents.
+[title: The survival of knowledge | sub: Copied again and again | img: Ancient parchment manuscript open page high resolution]
+The works of antiquity reached us because unknown scribes copied them again and again, in monasteries, in madrasas and in court libraries across three continents.
 
-[text: Tell Us in the Comments | sub: Which lost ancient work would you retrieve? | img: Ancient papyrus manuscript roll close up view]
-If you could save one lost manuscript from the flames of antiquity, which work would you pick? Tell us in the comments, and join us next time as we explore world history.
+[text: Tell us in the comments | sub: Which lost book would you save? | img: Ancient papyrus manuscript roll close up view]
+If you could save one lost book of the ancient world, which would it be? Tell us in the comments.
 
 # SHORTS
 
-## Short: What if the Library of Alexandria never burned?
+## Short: What if the Library of Alexandria never fell?
 [title: What if Alexandria survived? | img: Ancient Alexandria library reconstruction illustration]
-The Library of Alexandria held half a million scrolls before it vanished. What if it had survived every fire, siege, and war?
+The Library of Alexandria may have held hundreds of thousands of scrolls. What if it had survived every war?
 
-[map: Athens > Alexandria > Rome | mark: Rhodes@36.434,28.217 | title: The World of Knowledge]
-Imagine a continuous archive running from antiquity to the Middle Ages. Greek science and mathematics would have met Indian algebra centuries earlier.
+[map: Athens > Alexandria > Rome | title: The world of knowledge]
+Imagine one archive running from the age of Alexander to the Middle Ages, with every book of Greek science still on its shelves.
 
-[person: Hero of Alexandria | role: Ancient steam engine inventor | img: Hero of Alexandria steam engine model drawing]
-Ancient steam engines like Hero's aeolipile might have evolved into industrial tools, changing human technology forever.
+[person: Hero of Alexandria | role: Engineer of the first century CE | img: Hero of Alexandria steam engine model drawing]
+An engineer there had already described a spinning steam device. Would it have become an engine?
 
-[compare: Myth of single fire | vs: Reality of gradual decline | img: Ancient ruined pillars on Mediterranean coast]
-Was the loss of Alexandria really a disaster that delayed progress, or just a myth? The full story is on the channel.
+[compare: Myth: one great fire | vs: Real history: slow decline | img: Ancient ruined pillars on Mediterranean coast]
+And did the library really burn in one night? The full story is on the channel.
 
-## Short: How the Library of Alexandria stole every book
-[person: Ptolemy I Soter | role: King of Egypt | img: Ptolemy I Soter marble bust sculpture]
-In 283 BCE, King Ptolemy I decided to store every book on Earth inside the Library of Alexandria.
+## Short: The king who searched every ship for books
+[person: Ptolemy III Euergetes | role: King of Egypt, 246 to 222 BCE | img: Ptolemy I Soter marble bust sculpture]
+In ancient Alexandria, a king wanted every book in the world, and he did not always ask nicely.
 
-[quote: seized all books found on ships coming into port, copied them, and gave the copies back | who: Galen, On the Epidemics III | img: Galen physician ancient portrait painting]
-The physician Galen recorded that royal officers searched every ship entering the port. Guards seized every scroll, scribes copied them by hand, and the original manuscripts were kept for the library while copies were returned.
+[text: Every ship was searched | sub: Galen, Commentary on Hippocrates' Epidemics | img: Galen physician ancient portrait painting]
+According to the doctor Galen, ships arriving in the harbour were searched for books. Scribes copied them, the king kept the originals, and the owners got the copies.
 
-[number: 500,000 | label: papyrus scrolls collected at peak | img: Papyrus scroll bundle ancient archive art]
-This ruthless policy built an archive of five hundred thousand scrolls. The full story is on the channel.
+[number: 40,000 – 700,000 | label: scrolls, in ancient estimates | img: Papyrus scroll bundle ancient archive art]
+Ancient writers said the library grew to tens or hundreds of thousands of scrolls. The full story is on the channel.
 
-## Short: An ancient steam engine in 1st century Egypt
-[person: Hero of Alexandria | role: Ancient mathematician and engineer | img: Hero of Alexandria steam engine model drawing]
-Seventeen hundred years before the Industrial Revolution, an engineer in Alexandria built a working steam device.
+## Short: A steam device in Roman Egypt
+[person: Hero of Alexandria | role: Engineer of the first century CE | img: Hero of Alexandria steam engine model drawing]
+Around seventeen hundred years before the Industrial Revolution, an engineer in Alexandria described a device spun by steam.
 
-[text: The Aeolipile | sub: Ancient steam powered sphere | img: Aeolipile rotation diagram engine concept]
-Hero of Alexandria invented the aeolipile, a metal sphere rotated by steam jets. He used it to open heavy temple doors automatically to amaze visitors.
+[text: The Aeolipile | sub: A sphere turned by jets of steam | img: Aeolipile rotation diagram engine concept]
+Hero's aeolipile was a curiosity, not a machine for work. He also described doors that opened by themselves when a fire was lit on a temple altar.
 
-[compare: Toy for priests | vs: Engine for factories | img: Roman slaves working in agriculture sculpture]
-Because ancient Rome relied on slave labor, nobody used Hero's steam engine for real industrial work. What if they had? The full story is on the channel.
+[compare: A curiosity for temples | vs: An engine for factories | img: Roman slaves working in agriculture sculpture]
+Why did no one build on it? Some historians blame an economy built on cheap and enslaved labour. The full story is on the channel.
 
 # SOURCES
-- Britannica, "Library of Alexandria": https://www.britannica.com/topic/Library-of-Alexandria
-- Smithsonian Magazine, "What Happened to the Great Library of Alexandria?": https://www.smithsonianmag.com/history/what-happened-to-the-great-library-of-alexandria-1400/
-- UC Berkeley, "The Library of Alexandria": https://www.lib.berkeley.edu/about/history
-- University of Chicago, "The Destruction of the Library of Alexandria": https://penelope.uchicago.edu/~grout/encyclopaedia_romana/greece/paganism/alexandria.html
-- World History Encyclopedia, "Great Library of Alexandria": https://www.worldhistory.org/Great_Library_of_Alexandria/
-- Stanford Encyclopedia of Philosophy, "Hypatia": https://plato.stanford.edu/entries/hypatia/
+- World History Encyclopedia, "What happened to the Great Library at Alexandria?": https://www.worldhistory.org/article/207/the-destruction-of-the-great-library-of-alexandria/
+- National Geographic, "Who burned the Library of Alexandria?": https://www.nationalgeographic.com/history/article/who-burned-library-of-alexandria-egypt
+- History.com, "What Destroyed the Library of Alexandria?": https://www.history.com/articles/library-of-alexandria-destroyed
+- University of Chicago, Encyclopaedia Romana, "The Great Library of Alexandria": https://penelope.uchicago.edu/encyclopaedia_Romana/greece/paganism/library.html
+- MacTutor History of Mathematics, "Hypatia": https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/
+- Wikipedia, "Hero of Alexandria": https://en.wikipedia.org/wiki/Hero_of_Alexandria
