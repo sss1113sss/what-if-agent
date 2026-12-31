@@ -29,7 +29,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: render
+  group: render-new-year-short
   cancel-in-progress: false
 
 jobs:
