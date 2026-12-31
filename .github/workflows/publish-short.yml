@@ -1,0 +1,72 @@
+name: Publish the checked Short (опубликовать проверенный Short)
+
+# For a standalone Short (script with "shorts_only: true"), e.g. a holiday Short.
+# 1. Actions -> Render video -> Run workflow: script = scripts/<file>.md, dry_run + preview ticked.
+# 2. Watch it in the branch preview/latest (small copy).
+# 3. Run this workflow with that render run's ID and confirm = yes: the full-quality file from
+#    that run goes to the channel PUBLIC right away. Nothing else in the agent publishes publicly.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID of the Render video run (the number in its address: /actions/runs/<ID>)"
+        required: true
+      short:
+        description: "Which Short of that run (1, 2, 3)"
+        default: "1"
+      confirm:
+        description: "Type yes to publish it now (public)"
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    if: inputs.confirm == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: videos
+          path: checked
+      - name: Upload (public)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SHORT_N: ${{ inputs.short }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, sys
+          sys.path.insert(0, "agent")
+          import upload as U
+          n = os.environ.get("SHORT_N", "1").strip() or "1"
+          metas = glob.glob(f"checked/**/short{n}.json", recursive=True)
+          if not metas:
+              raise SystemExit(f"short{n}.json not found in that run (was the script shorts_only?)")
+          meta = json.load(open(metas[0], encoding="utf-8"))
+          video = os.path.join(os.path.dirname(metas[0]), f"short{n}.mp4")
+          sid = U.upload(video, meta["title"], meta["description"], meta["tags"], privacy="public")
+          print("Published: https://youtube.com/shorts/" + sid)
+          st = json.load(open("state.json"))
+          st.setdefault("videos", {}).setdefault(meta["script"], {}).setdefault("short_ids", []).append(sid)
+          st["videos"][meta["script"]]["published_public"] = True
+          json.dump(st, open("state.json", "w"), indent=2, ensure_ascii=False)
+          PY
+      - name: Save progress
+        run: |
+          git config user.name "what-if-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "Published a checked Short [skip ci]" && git pull --rebase -q origin main && git push)

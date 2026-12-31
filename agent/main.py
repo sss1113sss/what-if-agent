@@ -104,29 +104,45 @@ def render(args):
             import pictures
             doc["credits"] = pictures.resolve_doc(doc, os.path.join(OUT, "_pictures"))
             print(f"Картинок найдено: {len(doc['credits'])}")
-        long_path, marks, seconds = B.build_long(doc, work, fake_voice=args.fake_voice)
+        shorts_only = bool(doc["meta"].get("shorts_only"))   # a standalone Short (manual run, e.g. a holiday)
+        if shorts_only:
+            long_path, marks, seconds, thumb = None, None, 0, None
+        else:
+            long_path, marks, seconds = B.build_long(doc, work, fake_voice=args.fake_voice)
         shorts = [] if args.no_shorts else B.build_shorts(doc, work, fake_voice=args.fake_voice)
-        thumb = B.thumbnail(doc, os.path.join(work, "thumb.png"))
+        if not shorts_only:
+            thumb = B.thumbnail(doc, os.path.join(work, "thumb.png"))
         rec = {"title": doc["meta"]["title"], "minutes": round(seconds / 60, 1),
                "shorts": [s["title"] for s in shorts]}
         with open(os.path.join(work, "description.txt"), "w", encoding="utf-8") as f:
             f.write(description(doc, marks))
+        if shorts_only:
+            # everything the workflow "Publish the checked Short" needs to upload this exact file
+            for k, s in enumerate(shorts, 1):
+                title = s["title"] if "#shorts" in s["title"].lower() else f"{s['title']} #shorts"
+                with open(os.path.join(work, f"short{k}.json"), "w", encoding="utf-8") as f:
+                    json.dump({"title": title, "description": description(doc, None), "tags": tags(doc),
+                               "script": name, "seconds": round(s["seconds"], 1)}, f, ensure_ascii=False, indent=1)
         if args.dry_run or not U.ready():
             print("Готово, на YouTube ничего не загружено:", work)
             st["videos"].setdefault(name, {}).update(rec, last_test=True)
             continue
-        vid = U.upload(long_path, doc["meta"]["title"], description(doc, marks), tags(doc))
-        U.set_thumbnail(vid, thumb)
-        url = f"https://youtu.be/{vid}"
-        rec.update(long_id=vid, short_ids=[])
-        print("Длинное видео загружено ПРИВАТНЫМ:", url)
+        if shorts_only:
+            vid, url = None, None
+            rec.update(short_ids=[])
+        else:
+            vid = U.upload(long_path, doc["meta"]["title"], description(doc, marks), tags(doc))
+            U.set_thumbnail(vid, thumb)
+            url = f"https://youtu.be/{vid}"
+            rec.update(long_id=vid, short_ids=[])
+            print("Длинное видео загружено ПРИВАТНЫМ:", url)
         for s in shorts:
             title = s["title"] if "#shorts" in s["title"].lower() else f"{s['title']} #shorts"
             sid = U.upload(s["path"], title, description(doc, None, long_url=url), tags(doc))
             rec["short_ids"].append(sid)
             print("Short загружен ПРИВАТНЫМ:", f"https://youtube.com/shorts/{sid}")
         st["videos"][name] = rec
-        SF.set_status(path, "uploaded", {"video": url})
+        SF.set_status(path, "uploaded", {"video": url} if url else None)
     save_state(st)
     return 0
 

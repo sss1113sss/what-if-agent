@@ -146,9 +146,9 @@ def load(path, allow_placeholders=False):
     text = open(path, encoding="utf-8").read()
     meta, body = split_front(text)
     secs = _sections(body)
-    if "VIDEO" not in secs:
+    if "VIDEO" not in secs and not (meta.get("shorts_only") and "SHORTS" in secs):
         raise ScriptError("Нет раздела '# VIDEO'")
-    video = parse_scenes(secs["VIDEO"], allow_placeholders)
+    video = parse_scenes(secs.get("VIDEO", ""), allow_placeholders)
     shorts = parse_scenes(secs.get("SHORTS", ""), allow_placeholders)
     for s in shorts:
         s["title"] = re.sub(r"^short\s*:\s*", "", s["title"], flags=re.I).strip()

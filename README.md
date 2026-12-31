@@ -72,3 +72,13 @@
 | `MUSIC_VOLUME` | 0.10 | громкость музыки; своя музыка: положите mp3 из Фонотеки YouTube в `assets/music/` |
 | `GEMINI_MODEL` | gemini-3.5-flash | модель для черновиков |
 | `CHANNEL_ABOUT` | пусто | строка в конце описания каждого ролика |
+
+
+## Ручной выпуск: отдельный Short (например праздничный)
+
+1. Создайте сценарий `scripts/<номер>-<название>.md` с `shorts_only: true` наверху и одним разделом `# SHORTS`
+   (пример: `scripts/004-new-year-tree-short.md`). Длинного видео не будет.
+2. **Actions → Render video → Run workflow**: в поле script — путь к файлу, галочки **dry_run** и **preview**.
+   Маленькая копия появится в ветке `preview/latest`.
+3. Понравилось — **Actions → Publish the checked Short → Run workflow**: номер запуска Render video
+   (из адреса `/actions/runs/<номер>`) и `yes` в поле confirm. Ролик выйдет на канал сразу (public).

@@ -319,7 +319,7 @@ def build_shorts(doc, workdir, fake_voice=False, burn_subs=True):
     outs = []
     for k, sh in enumerate(doc["shorts"], 1):
         chapters = [{"title": sh["title"], "scenes": sh["scenes"] + [
-            {"visual": {"kind": "end", "main": "Full story on the channel",
+            {"visual": {"kind": "end", "main": doc["meta"].get("short_end_title", "Full story on the channel"),
                         "sub": doc["meta"].get("short_end", "Watch the whole video")}, "text": ""}]}]
         segs, voice, _ = timeline(chapters, narrator, short=True)
         segs[-1]["dur"] = 2.2

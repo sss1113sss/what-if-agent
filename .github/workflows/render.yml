@@ -112,6 +112,7 @@ jobs:
             out/*/*.mp4
             out/*/thumb.png
             out/*/description.txt
+            out/*/short*.json
             !out/*/*_video.mp4
           retention-days: 7
           if-no-files-found: ignore

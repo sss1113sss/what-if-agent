@@ -16,12 +16,13 @@ def ready():
     return all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
 
 
-def upload(path, title, description, tags):
+def upload(path, title, description, tags, privacy="private"):
+    """privacy="public" only from the workflow "Publish the checked Short", which the owner runs by hand."""
     from googleapiclient.http import MediaFileUpload
     body = {
         "snippet": {"title": title[:100], "description": description[:4900], "tags": tags[:15],
                     "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
     }
     if os.environ.get("SYNTHETIC_LABEL") == "1":      # YouTube's "altered or synthetic content" label
         body["status"]["containsSyntheticMedia"] = True
