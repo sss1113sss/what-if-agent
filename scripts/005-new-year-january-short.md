@@ -29,7 +29,7 @@ In 153 BC, Rome's new consuls began taking office on the first of January, and t
 [person: Julius Caesar | role: His new calendar took effect in 45 BC | img: Julius Caesar bust]
 In 45 BC, Julius Caesar's new calendar took effect, and the first of January stayed the start of the year.
 
-[text: Janus | sub: The god of beginnings | img: Janus coin]
+[text: Janus | sub: The god of beginnings | img: Janus two-faced head sculpture Vatican]
 January is named after Janus, the Roman god of beginnings, with one face looking back and one looking forward.
 
 [text: What if? | sub: The year still starts in March | img: Fireworks New Year]
