@@ -1,0 +1,7 @@
+# Зимний сезон (до 31 января 2027, season.json): пока он идёт, агент берёт темы сначала отсюда.
+# С 1 февраля этот файл не читается, снова идут темы из topics.txt.
+What If Napoleon Had Not Marched on Moscow in 1812?
+What If Perovsky's Winter March Had Reached Khiva in 1840?
+What If Washington Had Not Crossed the Icy Delaware in 1776?
+What If Leningrad's Ice Road Had Failed in the Winter of 1941?
+What If the Little Ice Age Had Never Come?

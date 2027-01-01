@@ -114,6 +114,7 @@ jobs:
             out/*/description.txt
             out/*/short*.json
             !out/*/*_video.mp4
+            !out/*/*_plain.mp4
           retention-days: 7
           if-no-files-found: ignore
 
@@ -123,7 +124,7 @@ jobs:
           mkdir -p /tmp/pv
           for f in out/*/long.mp4 out/*/short*.mp4; do
             [ -f "$f" ] || continue
-            case "$f" in *_video.mp4) continue;; esac
+            case "$f" in *_video.mp4|*_plain.mp4) continue;; esac
             ffmpeg -loglevel error -y -i "$f" -vf "scale='if(gt(iw,ih),1280,720)':-2" -c:v libx264 -crf 27 \
               -preset veryfast -c:a aac -b:a 128k "/tmp/pv/$(basename "$f")"
           done

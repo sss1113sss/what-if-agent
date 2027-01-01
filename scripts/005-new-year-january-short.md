@@ -1,6 +1,6 @@
 ---
 title: What If New Year Still Began in March?
-status: draft
+status: published
 shorts_only: true
 short_end_title: Happy New Year!
 short_end: from Connected with History

@@ -185,10 +185,18 @@ def next_topic():
             used.add(str(meta.get("topic", meta.get("title", ""))).strip().lower())
         except SF.ScriptError:
             pass
-    for line in open(os.path.join(ROOT, "topics.txt"), encoding="utf-8"):
-        t = line.split("#")[0].strip()
-        if t and t.lower() not in used:
-            return t
+    import winter_fx
+    files = ["topics.txt"]
+    if winter_fx.active():                 # январь 2027: сначала зимние темы (season.json)
+        files.insert(0, "topics_winter.txt")
+    for name in files:
+        path = os.path.join(ROOT, name)
+        if not os.path.exists(path):
+            continue
+        for line in open(path, encoding="utf-8"):
+            t = line.split("#")[0].strip()
+            if t and t.lower() not in used:
+                return t
     return None
 
 

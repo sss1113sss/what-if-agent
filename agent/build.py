@@ -311,6 +311,9 @@ def build_long(doc, workdir, fake_voice=False, burn_subs=True):
     audio = mix(voice, workdir, "long", seconds)
     ass = subtitles(segs, os.path.join(workdir, "long.ass"), 1920, 1080)
     out = final(video, audio, ass, os.path.join(workdir, "long.mp4"), burn_subs)
+    import winter_fx
+    if winter_fx.active():        # январь 2027: морозная рамка и холодные цвета, без снега (season.json)
+        winter_fx.apply_in_place(out, snow=False, preset="veryfast")
     return out, marks, seconds
 
 
@@ -331,6 +334,9 @@ def build_shorts(doc, workdir, fake_voice=False, burn_subs=True):
         video = render_frames(segs, 1080, 1920, workdir, f"short{k}")
         audio = mix(voice, workdir, f"short{k}", seconds)
         ass = subtitles(segs, os.path.join(workdir, f"short{k}.ass"), 1080, 1920)
-        outs.append({"path": final(video, audio, ass, os.path.join(workdir, f"short{k}.mp4"), burn_subs),
-                     "title": sh["title"], "seconds": seconds})
+        path = final(video, audio, ass, os.path.join(workdir, f"short{k}.mp4"), burn_subs)
+        import winter_fx
+        if winter_fx.active():    # январь 2027: снег, морозная рамка, холодные цвета (season.json)
+            winter_fx.apply_in_place(path)
+        outs.append({"path": path, "title": sh["title"], "seconds": seconds})
     return outs

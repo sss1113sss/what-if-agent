@@ -1,6 +1,6 @@
 ---
 title: What If the Soviets Had Never Brought Back the New Year Tree?
-status: draft
+status: published
 shorts_only: true
 short_end_title: Happy New Year!
 short_end: from Connected with History
