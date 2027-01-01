@@ -104,6 +104,23 @@ class _Snow:
         return img.tobytes()
 
 
+def winterize(img, ground=0.55):
+    """A drawn summer background (PIL image) made wintry: green grass turns to snow, green
+    leaves get a frosty white. Other colours stay as they are."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(img.convert("RGB")).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    green = (g > r + 12) & (g > b + 6)
+    h = a.shape[0]
+    rows = np.arange(h, dtype=np.float32)[:, None] / h
+    k = np.where(rows > ground, 0.82, 0.42) * green           # ground: snow, trees: frost
+    snow = np.array([236, 243, 252], dtype=np.float32)
+    shade = (a.mean(axis=2, keepdims=True) / 255.0) * 0.12 + 0.9  # keep a little of the drawing's shading
+    out = a * (1 - k[..., None]) + (snow * shade) * k[..., None]
+    return Image.fromarray(out.clip(0, 255).astype("uint8"), "RGB")
+
+
 GRADE = ("colorbalance=rs=-0.05:gs=-0.01:bs=0.07:rm=-0.04:bm=0.05:rh=-0.02:bh=0.04,"
          "eq=saturation=0.9:brightness=0.01")
 
